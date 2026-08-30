@@ -1,0 +1,56 @@
+﻿Feature,VIF,Multicollinearity_Risk
+n_unique_tokens,16317.277886614756,High (VIF > 10)
+n_non_stop_unique_tokens,10175.812110695559,High (VIF > 10)
+n_non_stop_words,4038.5856660373292,High (VIF > 10)
+self_reference_avg_sharess,20.307076080992612,High (VIF > 10)
+rate_negative_words,18.29012047676503,High (VIF > 10)
+rate_positive_words,18.158677181937215,High (VIF > 10)
+kw_max_min,11.25312061785465,High (VIF > 10)
+kw_avg_min,10.897987840121225,High (VIF > 10)
+kw_avg_avg,10.766155582089446,High (VIF > 10)
+self_reference_max_shares,9.174436778547188,Moderate (VIF > 5)
+global_sentiment_polarity,7.4274634490724765,Moderate (VIF > 5)
+kw_max_avg,7.421803508385125,Moderate (VIF > 5)
+avg_negative_polarity,7.398110524200605,Moderate (VIF > 5)
+self_reference_min_shares,6.694250734832021,Moderate (VIF > 5)
+average_token_length,6.494590678097662,Moderate (VIF > 5)
+data_channel_is_world,6.482387718489212,Moderate (VIF > 5)
+data_channel_is_tech,6.3940669331827875,Moderate (VIF > 5)
+global_rate_negative_words,6.3209712690147555,Moderate (VIF > 5)
+data_channel_is_bus,5.8546734935918145,Moderate (VIF > 5)
+LDA_03,5.811444570109612,Moderate (VIF > 5)
+min_negative_polarity,5.109095168979818,Moderate (VIF > 5)
+avg_positive_polarity,4.982643180283918,Low
+LDA_02,4.805778377477685,Low
+kw_max_max,4.603876485566604,Low
+LDA_00,4.349133534391932,Low
+global_rate_positive_words,4.154720882820511,Low
+kw_avg_max,3.886949289460034,Low
+kw_min_min,3.6977137131403524,Low
+LDA_01,3.6445989608449,Low
+n_tokens_content,3.2309982278570684,Low
+weekday_is_wednesday,3.073633059325531,Low
+weekday_is_tuesday,3.044039694072439,Low
+weekday_is_thursday,3.039141592748602,Low
+max_negative_polarity,2.986742350786242,Low
+max_positive_polarity,2.9208479340830222,Low
+weekday_is_monday,2.884988969316973,Low
+data_channel_is_entertainment,2.752183041012607,Low
+weekday_is_friday,2.6646654440521447,Low
+abs_title_sentiment_polarity,2.4624673035385,Low
+data_channel_is_lifestyle,2.4485310289377713,Low
+data_channel_is_socmed,2.4337141322602442,Low
+title_subjectivity,2.3898823246722625,Low
+global_subjectivity,2.2529323681492013,Low
+kw_min_avg,2.1962605802264314,Low
+min_positive_polarity,1.9570740671607798,Low
+weekday_is_saturday,1.7756957593093219,Low
+num_hrefs,1.762633457795701,Low
+num_imgs,1.7214330091349639,Low
+num_keywords,1.5068548416637686,Low
+abs_title_subjectivity,1.4350050989269196,Low
+num_self_hrefs,1.4174829548474315,Low
+kw_min_max,1.38191990206627,Low
+title_sentiment_polarity,1.3593698614552612,Low
+num_videos,1.2585543265250587,Low
+n_tokens_title,1.0957406145592934,Low

@@ -1,0 +1,4 @@
+﻿Thang_Do,Lambda_Min,Lambda_Max,So_Dieu_Kien_Kappa,Danh_Gia_Hoi_Tu
+Không chuẩn hóa (Raw),3.2748623476325234e-05,1308875336942.4314,3.996733902078812e+16,"Hệ điều kiện rất xấu (kappa >> 10^8) -> GD rung lắc dữ dội, không thể chọn learning rate chung"
+"Min-Max Scaling [0, 1]",2.4334539307432247e-09,15.529232756979614,6381560201.649957,"Cải thiện đáng kể, nhưng các đặc trưng thưa vẫn có gradient chênh lệch"
+Standardization (Z-score),7.721392772437987e-05,8.652639096695111,112060.60035672928,"Tối ưu nhất (kappa nhỏ nhất) -> Mặt cong tròn đều, GD hội tụ nhanh theo đường thẳng"

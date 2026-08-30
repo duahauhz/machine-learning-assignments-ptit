@@ -1,0 +1,5 @@
+﻿Thuat_Toan,Batch_Size,Learning_Rate,LR_Schedule,So_Vong_Lap,Thoi_Gian_Chay_Giay,Test_MSE,Test_RMSE,Test_R2
+Batch Gradient Descent (BGD),Toàn bộ (N=31715),0.08,constant,200,0.2641,0.718142,0.847433,0.119271
+Mini-Batch GD (B = 512),512,0.02,decay,200,2.2298,0.719107,0.848002,0.118088
+Mini-Batch GD (B = 128),128,0.01,decay,194,2.5728,0.71879,0.847815,0.118477
+"Stochastic GD (SGD, B = 1, Schedule)",1,0.005,invscaling,200,94.7694,0.732998,0.856153,0.101052

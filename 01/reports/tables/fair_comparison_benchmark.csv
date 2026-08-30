@@ -1,0 +1,9 @@
+﻿Model,Train_Time_s,Relative_Weight_Error,Test_R2,Test_RMSE_log,Test_MAE_log,Test_MAE_Raw_Shares,Test_RMSE_Raw_Shares
+0. Naive Mean Predictor (Baseline),0.0001,N/A (Baseline),-0.015644,0.910028,0.69805,2211.94,8221.36
+0. Naive Median Predictor (Baseline),0.0001,N/A (Baseline),-0.006261,0.905815,0.653096,2137.21,8271.58
+"1. Custom GD (Vanilla, Momentum = 0)",4.5212,6.63e-02,0.118009,0.84804,0.621288,2142.25,9000.09
+2. Custom GD (Optimal Heavy Ball),4.0691,2.03e-08,0.11787,0.848107,0.621391,2142.26,8991.74
+3. Closed-Form (Normal Equation),0.0075,3.72e-13,0.11787,0.848107,0.621391,2142.26,8991.73
+4. Closed-Form (QR Decomposition),0.1,6.55e-15,0.11787,0.848107,0.621391,2142.26,8991.73
+5. Closed-Form (SVD Pseudoinverse),0.0582,0.00e+00,0.11787,0.848107,0.621391,2142.26,8991.73
+6. Scikit-Learn LinearRegression,0.005,3.98e-15,0.11787,0.848107,0.621391,2142.26,8991.73
