@@ -1,0 +1,154 @@
+2026-08-25 18:24:56 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-25 18:24:56 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 1.08e-02
+2026-08-25 18:24:56 | INFO    | unit_tests | --> Chạy Test 2: test_ridge_parity...
+2026-08-25 18:24:56 | INFO    | unit_tests | Sai số tương đối giữa Ridge Closed-form và Ridge GD: 1.35e-15
+2026-08-25 18:24:56 | INFO    | unit_tests | PASS: test_ridge_parity hoàn toàn chính xác!
+2026-08-25 18:24:57 | INFO    | unit_tests | --> Chạy Test 3: test_lasso_kkt_subgradient...
+2026-08-25 18:24:57 | INFO    | unit_tests | Max vi phạm KKT trên tập active (w_j != 0): 4.13e-09
+2026-08-25 18:24:57 | INFO    | unit_tests | Max vi phạm KKT trên tập zero (w_j == 0): 0.00e+00
+2026-08-25 18:24:57 | INFO    | unit_tests | PASS: test_lasso_kkt_subgradient hoàn toàn chính xác!
+2026-08-25 18:24:57 | INFO    | unit_tests | --> Chạy Test 4: test_basis_expansion_shapes...
+2026-08-25 18:24:57 | INFO    | unit_tests | Level 0 Shape: (500, 55) - ĐẠT CHUẨN
+2026-08-25 18:24:57 | INFO    | unit_tests | Level 1 Shape: (500, 126) - ĐẠT CHUẨN
+2026-08-25 18:24:57 | INFO    | unit_tests | Level 2 Shape: (500, 350) - ĐẠT CHUẨN
+2026-08-25 18:24:57 | INFO    | unit_tests | Level 3 Shape: (500, 1553) - ĐẠT CHUẨN
+2026-08-25 18:24:57 | INFO    | unit_tests | Số cột có phương sai = 0 ở Level 3: 1
+2026-08-25 18:24:57 | INFO    | unit_tests | PASS: test_basis_expansion_shapes hoàn toàn chính xác!
+2026-08-25 18:25:47 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-25 18:25:47 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 1.08e-02
+2026-08-25 18:26:08 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-25 18:26:08 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 8.88e-16
+2026-08-25 18:26:08 | INFO    | unit_tests | PASS: test_soft_thresholding hoàn toàn chính xác!
+2026-08-25 18:26:08 | INFO    | unit_tests | --> Chạy Test 2: test_ridge_parity...
+2026-08-25 18:26:08 | INFO    | unit_tests | Sai số tương đối giữa Ridge Closed-form và Ridge GD: 1.35e-15
+2026-08-25 18:26:08 | INFO    | unit_tests | PASS: test_ridge_parity hoàn toàn chính xác!
+2026-08-25 18:26:08 | INFO    | unit_tests | --> Chạy Test 3: test_lasso_kkt_subgradient...
+2026-08-25 18:26:08 | INFO    | unit_tests | Max vi phạm KKT trên tập active (w_j != 0): 4.13e-09
+2026-08-25 18:26:08 | INFO    | unit_tests | Max vi phạm KKT trên tập zero (w_j == 0): 0.00e+00
+2026-08-25 18:26:08 | INFO    | unit_tests | PASS: test_lasso_kkt_subgradient hoàn toàn chính xác!
+2026-08-25 18:26:08 | INFO    | unit_tests | --> Chạy Test 4: test_basis_expansion_shapes...
+2026-08-25 18:26:09 | INFO    | unit_tests | Level 0 Shape: (500, 55) - ĐẠT CHUẨN
+2026-08-25 18:26:09 | INFO    | unit_tests | Level 1 Shape: (500, 126) - ĐẠT CHUẨN
+2026-08-25 18:26:09 | INFO    | unit_tests | Level 2 Shape: (500, 350) - ĐẠT CHUẨN
+2026-08-25 18:26:09 | INFO    | unit_tests | Level 3 Shape: (500, 1553) - ĐẠT CHUẨN
+2026-08-25 18:26:09 | INFO    | unit_tests | Số cột có phương sai = 0 ở Level 3: 1
+2026-08-25 18:26:09 | INFO    | unit_tests | PASS: test_basis_expansion_shapes hoàn toàn chính xác!
+2026-08-25 21:01:13 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-25 21:01:13 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 8.88e-16
+2026-08-25 21:01:13 | INFO    | unit_tests | PASS: test_soft_thresholding hoàn toàn chính xác!
+2026-08-25 21:01:13 | INFO    | unit_tests | --> Chạy Test 2: test_ridge_parity...
+2026-08-25 21:01:13 | INFO    | unit_tests | Sai số tương đối giữa Ridge Closed-form và Ridge GD: 1.35e-15
+2026-08-25 21:01:13 | INFO    | unit_tests | PASS: test_ridge_parity hoàn toàn chính xác!
+2026-08-25 21:01:13 | INFO    | unit_tests | --> Chạy Test 3: test_lasso_kkt_subgradient...
+2026-08-25 21:01:13 | INFO    | unit_tests | Max vi phạm KKT trên tập active (w_j != 0): 4.13e-09
+2026-08-25 21:01:13 | INFO    | unit_tests | Max vi phạm KKT trên tập zero (w_j == 0): 0.00e+00
+2026-08-25 21:01:13 | INFO    | unit_tests | PASS: test_lasso_kkt_subgradient hoàn toàn chính xác!
+2026-08-25 21:01:13 | INFO    | unit_tests | --> Chạy Test 4: test_basis_expansion_shapes...
+2026-08-25 21:01:14 | INFO    | unit_tests | Level 0 Shape: (500, 55) - ĐẠT CHUẨN
+2026-08-25 21:01:14 | INFO    | unit_tests | Level 1 Shape: (500, 126) - ĐẠT CHUẨN
+2026-08-25 21:01:14 | INFO    | unit_tests | Level 2 Shape: (500, 350) - ĐẠT CHUẨN
+2026-08-25 21:01:14 | INFO    | unit_tests | Level 3 Shape: (500, 1553) - ĐẠT CHUẨN
+2026-08-25 21:01:14 | INFO    | unit_tests | Số cột có phương sai = 0 ở Level 3: 1
+2026-08-25 21:01:14 | INFO    | unit_tests | PASS: test_basis_expansion_shapes hoàn toàn chính xác!
+2026-08-25 23:38:32 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-25 23:38:32 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 8.88e-16
+2026-08-25 23:38:32 | INFO    | unit_tests | PASS: test_soft_thresholding hoàn toàn chính xác!
+2026-08-25 23:38:32 | INFO    | unit_tests | --> Chạy Test 2: test_ridge_parity...
+2026-08-25 23:38:32 | INFO    | unit_tests | Sai số tương đối giữa Ridge Closed-form và Ridge GD: 1.35e-15
+2026-08-25 23:38:32 | INFO    | unit_tests | PASS: test_ridge_parity hoàn toàn chính xác!
+2026-08-25 23:38:32 | INFO    | unit_tests | --> Chạy Test 3: test_lasso_kkt_subgradient...
+2026-08-25 23:38:32 | INFO    | unit_tests | Max vi phạm KKT trên tập active (w_j != 0): 4.13e-09
+2026-08-25 23:38:32 | INFO    | unit_tests | Max vi phạm KKT trên tập zero (w_j == 0): 0.00e+00
+2026-08-25 23:38:32 | INFO    | unit_tests | PASS: test_lasso_kkt_subgradient hoàn toàn chính xác!
+2026-08-25 23:38:32 | INFO    | unit_tests | --> Chạy Test 4: test_basis_expansion_shapes...
+2026-08-25 23:38:35 | INFO    | unit_tests | Level 0 Shape: (500, 55) - ĐẠT CHUẨN
+2026-08-25 23:38:35 | INFO    | unit_tests | Level 1 Shape: (500, 126) - ĐẠT CHUẨN
+2026-08-25 23:38:35 | INFO    | unit_tests | Level 2 Shape: (500, 350) - ĐẠT CHUẨN
+2026-08-25 23:38:35 | INFO    | unit_tests | Level 3 Shape: (500, 1553) - ĐẠT CHUẨN
+2026-08-25 23:38:35 | INFO    | unit_tests | Số cột có phương sai = 0 ở Level 3: 1
+2026-08-25 23:38:35 | INFO    | unit_tests | PASS: test_basis_expansion_shapes hoàn toàn chính xác!
+2026-08-25 23:39:14 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-25 23:39:14 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 8.88e-16
+2026-08-25 23:39:14 | INFO    | unit_tests | PASS: test_soft_thresholding hoàn toàn chính xác!
+2026-08-25 23:39:14 | INFO    | unit_tests | --> Chạy Test 2: test_ridge_parity...
+2026-08-25 23:39:14 | INFO    | unit_tests | Sai số tương đối giữa Ridge Closed-form và Ridge GD: 1.35e-15
+2026-08-25 23:39:14 | INFO    | unit_tests | PASS: test_ridge_parity hoàn toàn chính xác!
+2026-08-25 23:39:14 | INFO    | unit_tests | --> Chạy Test 3: test_lasso_kkt_subgradient...
+2026-08-25 23:39:14 | INFO    | unit_tests | Max vi phạm KKT trên tập active (w_j != 0): 4.13e-09
+2026-08-25 23:39:14 | INFO    | unit_tests | Max vi phạm KKT trên tập zero (w_j == 0): 0.00e+00
+2026-08-25 23:39:14 | INFO    | unit_tests | PASS: test_lasso_kkt_subgradient hoàn toàn chính xác!
+2026-08-25 23:39:14 | INFO    | unit_tests | --> Chạy Test 4: test_basis_expansion_shapes...
+2026-08-25 23:39:14 | INFO    | unit_tests | Level 0 Shape: (500, 55) - ĐẠT CHUẨN
+2026-08-25 23:39:14 | INFO    | unit_tests | Level 1 Shape: (500, 126) - ĐẠT CHUẨN
+2026-08-25 23:39:14 | INFO    | unit_tests | Level 2 Shape: (500, 350) - ĐẠT CHUẨN
+2026-08-25 23:39:14 | INFO    | unit_tests | Level 3 Shape: (500, 1553) - ĐẠT CHUẨN
+2026-08-25 23:39:14 | INFO    | unit_tests | Số cột có phương sai = 0 ở Level 3: 1
+2026-08-25 23:39:14 | INFO    | unit_tests | PASS: test_basis_expansion_shapes hoàn toàn chính xác!
+2026-08-25 23:41:29 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-25 23:41:29 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 8.88e-16
+2026-08-25 23:41:29 | INFO    | unit_tests | PASS: test_soft_thresholding hoàn toàn chính xác!
+2026-08-25 23:41:29 | INFO    | unit_tests | --> Chạy Test 2: test_ridge_parity...
+2026-08-25 23:41:29 | INFO    | unit_tests | Sai số tương đối giữa Ridge Closed-form và Ridge GD: 1.35e-15
+2026-08-25 23:41:29 | INFO    | unit_tests | PASS: test_ridge_parity hoàn toàn chính xác!
+2026-08-25 23:41:29 | INFO    | unit_tests | --> Chạy Test 3: test_lasso_kkt_subgradient...
+2026-08-25 23:41:29 | INFO    | unit_tests | Max vi phạm KKT trên tập active (w_j != 0): 4.13e-09
+2026-08-25 23:41:29 | INFO    | unit_tests | Max vi phạm KKT trên tập zero (w_j == 0): 0.00e+00
+2026-08-25 23:41:29 | INFO    | unit_tests | PASS: test_lasso_kkt_subgradient hoàn toàn chính xác!
+2026-08-25 23:41:29 | INFO    | unit_tests | --> Chạy Test 4: test_basis_expansion_shapes...
+2026-08-25 23:41:29 | INFO    | unit_tests | Level 0 Shape: (500, 55) - ĐẠT CHUẨN
+2026-08-25 23:41:29 | INFO    | unit_tests | Level 1 Shape: (500, 126) - ĐẠT CHUẨN
+2026-08-25 23:41:29 | INFO    | unit_tests | Level 2 Shape: (500, 350) - ĐẠT CHUẨN
+2026-08-25 23:41:29 | INFO    | unit_tests | Level 3 Shape: (500, 1553) - ĐẠT CHUẨN
+2026-08-25 23:41:29 | INFO    | unit_tests | Số cột có phương sai = 0 ở Level 3: 1
+2026-08-25 23:41:29 | INFO    | unit_tests | PASS: test_basis_expansion_shapes hoàn toàn chính xác!
+2026-08-26 00:05:26 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-26 00:05:26 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 8.88e-16
+2026-08-26 00:05:26 | INFO    | unit_tests | PASS: test_soft_thresholding hoàn toàn chính xác!
+2026-08-26 00:05:26 | INFO    | unit_tests | --> Chạy Test 2: test_ridge_parity...
+2026-08-26 00:05:26 | INFO    | unit_tests | Sai số tương đối giữa Ridge Closed-form và Ridge GD: 1.35e-15
+2026-08-26 00:05:26 | INFO    | unit_tests | PASS: test_ridge_parity hoàn toàn chính xác!
+2026-08-26 00:05:26 | INFO    | unit_tests | --> Chạy Test 3: test_lasso_kkt_subgradient...
+2026-08-26 00:05:26 | INFO    | unit_tests | Max vi phạm KKT trên tập active (w_j != 0): 4.13e-09
+2026-08-26 00:05:26 | INFO    | unit_tests | Max vi phạm KKT trên tập zero (w_j == 0): 0.00e+00
+2026-08-26 00:05:26 | INFO    | unit_tests | PASS: test_lasso_kkt_subgradient hoàn toàn chính xác!
+2026-08-26 00:05:26 | INFO    | unit_tests | --> Chạy Test 4: test_basis_expansion_shapes...
+2026-08-26 00:05:26 | INFO    | unit_tests | Level 0 Shape: (500, 55) - ĐẠT CHUẨN
+2026-08-26 00:05:26 | INFO    | unit_tests | Level 1 Shape: (500, 126) - ĐẠT CHUẨN
+2026-08-26 00:05:26 | INFO    | unit_tests | Level 2 Shape: (500, 350) - ĐẠT CHUẨN
+2026-08-26 00:05:26 | INFO    | unit_tests | Level 3 Shape: (500, 1553) - ĐẠT CHUẨN
+2026-08-26 00:05:26 | INFO    | unit_tests | Số cột có phương sai = 0 ở Level 3: 1
+2026-08-26 00:05:26 | INFO    | unit_tests | PASS: test_basis_expansion_shapes hoàn toàn chính xác!
+2026-08-27 10:28:36 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-27 10:28:36 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 8.88e-16
+2026-08-27 10:28:36 | INFO    | unit_tests | PASS: test_soft_thresholding hoàn toàn chính xác!
+2026-08-27 10:28:36 | INFO    | unit_tests | --> Chạy Test 2: test_ridge_parity...
+2026-08-27 10:28:36 | INFO    | unit_tests | Sai số tương đối giữa Ridge Closed-form và Ridge GD: 1.35e-15
+2026-08-27 10:28:36 | INFO    | unit_tests | PASS: test_ridge_parity hoàn toàn chính xác!
+2026-08-27 10:28:36 | INFO    | unit_tests | --> Chạy Test 3: test_lasso_kkt_subgradient...
+2026-08-27 10:28:36 | INFO    | unit_tests | Max vi phạm KKT trên tập active (w_j != 0): 4.13e-09
+2026-08-27 10:28:36 | INFO    | unit_tests | Max vi phạm KKT trên tập zero (w_j == 0): 0.00e+00
+2026-08-27 10:28:36 | INFO    | unit_tests | PASS: test_lasso_kkt_subgradient hoàn toàn chính xác!
+2026-08-27 10:28:36 | INFO    | unit_tests | --> Chạy Test 4: test_basis_expansion_shapes...
+2026-08-27 10:28:39 | INFO    | unit_tests | Level 0 Shape: (500, 55) - ĐẠT CHUẨN
+2026-08-27 10:28:39 | INFO    | unit_tests | Level 1 Shape: (500, 126) - ĐẠT CHUẨN
+2026-08-27 10:28:39 | INFO    | unit_tests | Level 2 Shape: (500, 350) - ĐẠT CHUẨN
+2026-08-27 10:28:39 | INFO    | unit_tests | Level 3 Shape: (500, 1553) - ĐẠT CHUẨN
+2026-08-27 10:28:39 | INFO    | unit_tests | Số cột có phương sai = 0 ở Level 3: 1
+2026-08-27 10:28:39 | INFO    | unit_tests | PASS: test_basis_expansion_shapes hoàn toàn chính xác!
+2026-08-27 11:19:02 | INFO    | unit_tests | --> Chạy Test 1: test_soft_thresholding...
+2026-08-27 11:19:02 | INFO    | unit_tests | Độ lệch tối đa giữa Coordinate Descent và nghiệm giải tích trực giao: 8.88e-16
+2026-08-27 11:19:02 | INFO    | unit_tests | PASS: test_soft_thresholding hoàn toàn chính xác!
+2026-08-27 11:19:02 | INFO    | unit_tests | --> Chạy Test 2: test_ridge_parity...
+2026-08-27 11:19:02 | INFO    | unit_tests | Sai số tương đối giữa Ridge Closed-form và Ridge GD: 1.35e-15
+2026-08-27 11:19:02 | INFO    | unit_tests | PASS: test_ridge_parity hoàn toàn chính xác!
+2026-08-27 11:19:02 | INFO    | unit_tests | --> Chạy Test 3: test_lasso_kkt_subgradient...
+2026-08-27 11:19:02 | INFO    | unit_tests | Max vi phạm KKT trên tập active (w_j != 0): 4.13e-09
+2026-08-27 11:19:02 | INFO    | unit_tests | Max vi phạm KKT trên tập zero (w_j == 0): 0.00e+00
+2026-08-27 11:19:02 | INFO    | unit_tests | PASS: test_lasso_kkt_subgradient hoàn toàn chính xác!
+2026-08-27 11:19:02 | INFO    | unit_tests | --> Chạy Test 4: test_basis_expansion_shapes...
+2026-08-27 11:19:03 | INFO    | unit_tests | Level 0 Shape: (500, 55) - ĐẠT CHUẨN
+2026-08-27 11:19:03 | INFO    | unit_tests | Level 1 Shape: (500, 126) - ĐẠT CHUẨN
+2026-08-27 11:19:03 | INFO    | unit_tests | Level 2 Shape: (500, 350) - ĐẠT CHUẨN
+2026-08-27 11:19:03 | INFO    | unit_tests | Level 3 Shape: (500, 1553) - ĐẠT CHUẨN
+2026-08-27 11:19:03 | INFO    | unit_tests | Số cột có phương sai = 0 ở Level 3: 1
+2026-08-27 11:19:03 | INFO    | unit_tests | PASS: test_basis_expansion_shapes hoàn toàn chính xác!

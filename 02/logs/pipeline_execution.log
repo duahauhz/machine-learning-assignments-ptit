@@ -1,0 +1,87 @@
+2026-08-25 18:25:47 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 18:25:47 | INFO    | pipeline_execution | KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 2 (ONLINE NEWS)
+2026-08-25 18:25:47 | INFO    | pipeline_execution | BASIS EXPANSION, REGULARIZATION, AND ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-25 18:25:47 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 18:25:47 | INFO    | pipeline_execution | [PHẦN 1/2] Đang chạy bộ kiểm thử toán học định lượng (Unit Tests)...
+2026-08-25 18:25:47 | ERROR   | pipeline_execution | Lỗi kiểm thử toán học: Độ lệch LASSO trực giao vượt ngưỡng: 0.010781562813688694
+Traceback (most recent call last):
+  File "E:\ML\BT\02\run_all.py", line 45, in main
+    test_soft_thresholding()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\ML\BT\02\tests\test_soft_thresholding.py", line 51, in test_soft_thresholding
+    assert max_diff < 1e-10, f"Độ lệch LASSO trực giao vượt ngưỡng: {max_diff}"
+           ^^^^^^^^^^^^^^^^
+AssertionError: Độ lệch LASSO trực giao vượt ngưỡng: 0.010781562813688694
+2026-08-25 18:26:08 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 18:26:08 | INFO    | pipeline_execution | KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 2 (ONLINE NEWS)
+2026-08-25 18:26:08 | INFO    | pipeline_execution | BASIS EXPANSION, REGULARIZATION, AND ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-25 18:26:08 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 18:26:08 | INFO    | pipeline_execution | [PHẦN 1/2] Đang chạy bộ kiểm thử toán học định lượng (Unit Tests)...
+2026-08-25 18:26:09 | INFO    | pipeline_execution | TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN XUẤT SẮC (PASS 100%)!
+2026-08-25 18:26:09 | INFO    | pipeline_execution | [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+2026-08-25 21:01:13 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 21:01:13 | INFO    | pipeline_execution | KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 2 (ONLINE NEWS)
+2026-08-25 21:01:13 | INFO    | pipeline_execution | BASIS EXPANSION, REGULARIZATION, AND ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-25 21:01:13 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 21:01:13 | INFO    | pipeline_execution | [PHẦN 1/2] Đang chạy bộ kiểm thử toán học định lượng (Unit Tests)...
+2026-08-25 21:01:14 | INFO    | pipeline_execution | TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN XUẤT SẮC (PASS 100%)!
+2026-08-25 21:01:14 | INFO    | pipeline_execution | [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+2026-08-25 23:39:14 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 23:39:14 | INFO    | pipeline_execution | KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 2 (ONLINE NEWS)
+2026-08-25 23:39:14 | INFO    | pipeline_execution | BASIS EXPANSION, REGULARIZATION, AND ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-25 23:39:14 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 23:39:14 | INFO    | pipeline_execution | [PHẦN 1/2] Đang chạy bộ kiểm thử toán học định lượng (Unit Tests)...
+2026-08-25 23:39:14 | INFO    | pipeline_execution | TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN XUẤT SẮC (PASS 100%)!
+2026-08-25 23:39:14 | INFO    | pipeline_execution | [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+2026-08-25 23:41:29 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 23:41:29 | INFO    | pipeline_execution | KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 2 (ONLINE NEWS)
+2026-08-25 23:41:29 | INFO    | pipeline_execution | BASIS EXPANSION, REGULARIZATION, AND ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-25 23:41:29 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 23:41:29 | INFO    | pipeline_execution | [PHẦN 1/2] Đang chạy bộ kiểm thử toán học định lượng (Unit Tests)...
+2026-08-25 23:41:29 | INFO    | pipeline_execution | TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN XUẤT SẮC (PASS 100%)!
+2026-08-25 23:41:29 | INFO    | pipeline_execution | [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+2026-08-25 23:42:45 | INFO    | pipeline_execution | ================================================================================
+2026-08-25 23:42:45 | INFO    | pipeline_execution | HOÀN TẤT TOÀN BỘ PIPELINE TRONG: 75.63 GIÂY
+2026-08-25 23:42:45 | INFO    | pipeline_execution | Tất cả hình ảnh đã xuất vào: reports/figures/
+2026-08-25 23:42:45 | INFO    | pipeline_execution | Tất cả bảng dữ liệu đã xuất vào: reports/tables/
+2026-08-25 23:42:45 | INFO    | pipeline_execution | Tất cả nhật ký đã xuất vào: logs/
+2026-08-25 23:42:45 | INFO    | pipeline_execution | ================================================================================
+2026-08-26 00:05:26 | INFO    | pipeline_execution | ================================================================================
+2026-08-26 00:05:26 | INFO    | pipeline_execution | KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 2 (ONLINE NEWS)
+2026-08-26 00:05:26 | INFO    | pipeline_execution | BASIS EXPANSION, REGULARIZATION, AND ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-26 00:05:26 | INFO    | pipeline_execution | ================================================================================
+2026-08-26 00:05:26 | INFO    | pipeline_execution | [PHẦN 1/2] Đang chạy bộ kiểm thử toán học định lượng (Unit Tests)...
+2026-08-26 00:05:26 | INFO    | pipeline_execution | TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN XUẤT SẮC (PASS 100%)!
+2026-08-26 00:05:26 | INFO    | pipeline_execution | [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+2026-08-26 00:06:52 | INFO    | pipeline_execution | ================================================================================
+2026-08-26 00:06:52 | INFO    | pipeline_execution | HOÀN TẤT TOÀN BỘ PIPELINE TRONG: 85.49 GIÂY
+2026-08-26 00:06:52 | INFO    | pipeline_execution | Tất cả hình ảnh đã xuất vào: reports/figures/
+2026-08-26 00:06:52 | INFO    | pipeline_execution | Tất cả bảng dữ liệu đã xuất vào: reports/tables/
+2026-08-26 00:06:52 | INFO    | pipeline_execution | Tất cả nhật ký đã xuất vào: logs/
+2026-08-26 00:06:52 | INFO    | pipeline_execution | ================================================================================
+2026-08-27 10:28:36 | INFO    | pipeline_execution | ================================================================================
+2026-08-27 10:28:36 | INFO    | pipeline_execution | KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 2 (ONLINE NEWS)
+2026-08-27 10:28:36 | INFO    | pipeline_execution | BASIS EXPANSION, REGULARIZATION, AND ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-27 10:28:36 | INFO    | pipeline_execution | ================================================================================
+2026-08-27 10:28:36 | INFO    | pipeline_execution | [PHẦN 1/2] Đang chạy bộ kiểm thử toán học định lượng (Unit Tests)...
+2026-08-27 10:28:39 | INFO    | pipeline_execution | TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN XUẤT SẮC (PASS 100%)!
+2026-08-27 10:28:39 | INFO    | pipeline_execution | [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+2026-08-27 10:30:46 | INFO    | pipeline_execution | ================================================================================
+2026-08-27 10:30:46 | INFO    | pipeline_execution | HOÀN TẤT TOÀN BỘ PIPELINE TRONG: 129.60 GIÂY
+2026-08-27 10:30:46 | INFO    | pipeline_execution | Tất cả hình ảnh đã xuất vào: reports/figures/
+2026-08-27 10:30:46 | INFO    | pipeline_execution | Tất cả bảng dữ liệu đã xuất vào: reports/tables/
+2026-08-27 10:30:46 | INFO    | pipeline_execution | Tất cả nhật ký đã xuất vào: logs/
+2026-08-27 10:30:46 | INFO    | pipeline_execution | ================================================================================
+2026-08-27 11:19:02 | INFO    | pipeline_execution | ================================================================================
+2026-08-27 11:19:02 | INFO    | pipeline_execution | KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 2 (ONLINE NEWS)
+2026-08-27 11:19:02 | INFO    | pipeline_execution | BASIS EXPANSION, REGULARIZATION, AND ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-27 11:19:02 | INFO    | pipeline_execution | ================================================================================
+2026-08-27 11:19:02 | INFO    | pipeline_execution | [PHẦN 1/2] Đang chạy bộ kiểm thử toán học định lượng (Unit Tests)...
+2026-08-27 11:19:03 | INFO    | pipeline_execution | TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN XUẤT SẮC (PASS 100%)!
+2026-08-27 11:19:03 | INFO    | pipeline_execution | [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+2026-08-27 11:20:47 | INFO    | pipeline_execution | ================================================================================
+2026-08-27 11:20:47 | INFO    | pipeline_execution | HOÀN TẤT TOÀN BỘ PIPELINE TRONG: 104.99 GIÂY
+2026-08-27 11:20:47 | INFO    | pipeline_execution | Tất cả hình ảnh đã xuất vào: reports/figures/
+2026-08-27 11:20:47 | INFO    | pipeline_execution | Tất cả bảng dữ liệu đã xuất vào: reports/tables/
+2026-08-27 11:20:47 | INFO    | pipeline_execution | Tất cả nhật ký đã xuất vào: logs/
+2026-08-27 11:20:47 | INFO    | pipeline_execution | ================================================================================

@@ -4,15 +4,6 @@ __pycache__/
 *$py.class
 .pytest_cache/
 
-# Large processed data (> 50MB / Generated artifacts)
-02/data/processed/*.npy
-01/data/processed/*.npy
-
-# Logs
-*.log
-02/logs/
-01/logs/
-
 # Environments
 .env
 .venv

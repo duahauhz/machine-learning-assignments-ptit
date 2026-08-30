@@ -1,0 +1,202 @@
+[2026-08-25 15:01:45] [INFO] [test_gradient_check]: === BẮT ĐẦU KIỂM THỬ: GRADIENT CHECK (SAI PHÂN HỮU HẠN) ===
+[2026-08-25 15:01:45] [INFO] [test_gradient_check]: Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 1.9903e-09
+[2026-08-25 15:01:45] [INFO] [test_gradient_check]: Sai số tương đối (Relative Difference): 6.8381e-11
+[2026-08-25 15:01:45] [INFO] [test_gradient_check]: [PASS] Gradient Check thành công! Sai số 6.8381e-11 < ngưỡng 1.0e-07
+[2026-08-25 15:01:45] [INFO] [test_hessian_psd]: === BẮT ĐẦU KIỂM THỬ: HESSIAN POSITIVE SEMI-DEFINITE (TÍNH LỒI TOÀN CỤC) ===
+[2026-08-25 15:01:45] [INFO] [test_hessian_psd]: Kích thước Hessian: (56, 56)
+[2026-08-25 15:01:45] [INFO] [test_hessian_psd]: Trị riêng nhỏ nhất lambda_min: 9.286977e-05
+[2026-08-25 15:01:45] [INFO] [test_hessian_psd]: Trị riêng lớn nhất lambda_max (Lipschitz L): 9.556255e+00
+[2026-08-25 15:01:45] [INFO] [test_hessian_psd]: Tốc độ học tối đa lý thuyết eta_max = 2/L: 0.209287
+[2026-08-25 15:01:45] [INFO] [test_hessian_psd]: Số điều kiện kappa(X^T X): 102899.5189
+[2026-08-25 15:01:45] [INFO] [test_hessian_psd]: [PASS] Ma trận Hessian là Bán xác định dương (PSD). Hàm Loss lồi toàn cục!
+[2026-08-25 15:01:45] [INFO] [test_closed_form_parity]: === BẮT ĐẦU KIỂM THỬ: CLOSED-FORM SOLVERS PARITY & GD CONVERGENCE ===
+[2026-08-25 15:01:45] [INFO] [test_closed_form_parity]: Độ lệch ||w_QR - w_SVD||: 4.2681e-15
+[2026-08-25 15:01:45] [INFO] [test_closed_form_parity]: Độ lệch ||w_NormalEq - w_SVD||: 4.0821e-15
+[2026-08-25 15:01:45] [INFO] [test_closed_form_parity]: [PASS] Ba phương pháp giải tích (Normal Eq, QR, SVD) hoàn toàn nhất quán!
+[2026-08-25 15:01:45] [INFO] [test_closed_form_parity]: Độ lệch tương đối giữa Custom GD và SVD: 5.7714e-05
+[2026-08-25 15:01:45] [INFO] [test_closed_form_parity]: [PASS] Custom GD hội tụ xuất sắc về nghiệm giải tích (Relative Error = 5.7714e-05 < 1e-3)!
+[2026-08-25 15:25:42] [INFO] [test_gradient_check]: === BẮT ĐẦU KIỂM THỬ: GRADIENT CHECK (SAI PHÂN HỮU HẠN) ===
+[2026-08-25 15:25:42] [INFO] [test_gradient_check]: Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 1.9903e-09
+[2026-08-25 15:25:42] [INFO] [test_gradient_check]: Sai số tương đối (Relative Difference): 6.8381e-11
+[2026-08-25 15:25:42] [INFO] [test_gradient_check]: [PASS] Gradient Check thành công! Sai số 6.8381e-11 < ngưỡng 1.0e-07
+[2026-08-25 15:25:43] [INFO] [test_hessian_psd]: === BẮT ĐẦU KIỂM THỬ: HESSIAN POSITIVE SEMI-DEFINITE (TÍNH LỒI TOÀN CỤC) ===
+[2026-08-25 15:25:43] [INFO] [test_hessian_psd]: Kích thước Hessian: (56, 56)
+[2026-08-25 15:25:43] [INFO] [test_hessian_psd]: Trị riêng nhỏ nhất lambda_min: 9.286977e-05
+[2026-08-25 15:25:43] [INFO] [test_hessian_psd]: Trị riêng lớn nhất lambda_max (Lipschitz L): 9.556255e+00
+[2026-08-25 15:25:43] [INFO] [test_hessian_psd]: Tốc độ học tối đa lý thuyết eta_max = 2/L: 0.209287
+[2026-08-25 15:25:43] [INFO] [test_hessian_psd]: Số điều kiện kappa(X^T X): 102899.5189
+[2026-08-25 15:25:43] [INFO] [test_hessian_psd]: [PASS] Ma trận Hessian là Bán xác định dương (PSD). Hàm Loss lồi toàn cục!
+[2026-08-25 15:25:43] [INFO] [test_closed_form_parity]: === BẮT ĐẦU KIỂM THỬ: CLOSED-FORM SOLVERS PARITY & GD CONVERGENCE ===
+[2026-08-25 15:25:44] [INFO] [test_closed_form_parity]: Độ lệch ||w_QR - w_SVD||: 4.2681e-15
+[2026-08-25 15:25:44] [INFO] [test_closed_form_parity]: Độ lệch ||w_NormalEq - w_SVD||: 4.0821e-15
+[2026-08-25 15:25:44] [INFO] [test_closed_form_parity]: [PASS] Ba phương pháp giải tích (Normal Eq, QR, SVD) hoàn toàn nhất quán!
+[2026-08-25 15:25:44] [INFO] [test_closed_form_parity]: Độ lệch tương đối giữa Custom GD và SVD: 5.7714e-05
+[2026-08-25 15:25:44] [INFO] [test_closed_form_parity]: [PASS] Custom GD hội tụ xuất sắc về nghiệm giải tích (Relative Error = 5.7714e-05 < 1e-3)!
+[2026-08-25 15:39:46] [INFO] [test_gradient_check]: === BẮT ĐẦU KIỂM THỬ: GRADIENT CHECK (SAI PHÂN HỮU HẠN) ===
+[2026-08-25 15:39:46] [INFO] [test_gradient_check]: --- 1. Kiểm thử trên Dữ liệu Tổng hợp (Synthetic N=500, d=20) ---
+[2026-08-25 15:39:46] [INFO] [test_gradient_check]: Synthetic - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 1.9903e-09
+[2026-08-25 15:39:46] [INFO] [test_gradient_check]: Synthetic - Sai số tương đối (Relative Difference): 6.8381e-11
+[2026-08-25 15:39:46] [INFO] [test_gradient_check]: --- 2. Kiểm thử trên Dữ liệu Thực tế (OnlineNews Train Set N=31,715, d=55) ---
+[2026-08-25 15:39:47] [INFO] [test_gradient_check]: Real Data - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 5.3398e-09
+[2026-08-25 15:39:47] [INFO] [test_gradient_check]: Real Data - Sai số tương đối (Relative Difference): 1.3392e-10
+[2026-08-25 15:39:47] [INFO] [test_gradient_check]: [PASS] Gradient Check thành công trên cả Synthetic (6.8381e-11) và Real Data (1.3392e-10) < 1.0e-07
+[2026-08-25 15:39:47] [INFO] [test_hessian_psd]: === BẮT ĐẦU KIỂM THỬ: HESSIAN POSITIVE DEFINITE (TÍNH LỒI NGHIÊM NGẶT) ===
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: --- 1. Kiểm thử trên Tập Huấn Luyện Chuẩn (Train Set N=31,715) ---
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Train Hessian shape: (56, 56)
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Train lambda_min: 7.721393e-05
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Train lambda_max (Lipschitz L): 8.652639
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Train eta_max = 2/L: 0.231143
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Train kappa(H): 112060.60
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: --- 2. Kiểm thử trên Toàn bộ Dữ liệu (Full Dataset N=39,644) ---
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Full Hessian shape: (56, 56)
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Full lambda_min: 9.286977e-05
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Full lambda_max (Lipschitz L): 9.556255
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Full eta_max = 2/L: 0.209287
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: Full kappa(H): 102899.52
+[2026-08-25 15:39:48] [INFO] [test_hessian_psd]: [PASS] Ma trận Hessian Xác định dương (H > 0) trên cả Train (7.7214e-05) và Full (9.2870e-05). Hàm Loss lồi chặt toàn cục!
+[2026-08-25 15:39:48] [INFO] [test_closed_form_parity]: === BẮT ĐẦU KIỂM THỬ: CLOSED-FORM SOLVERS PARITY & GD CONVERGENCE ===
+[2026-08-25 15:39:48] [INFO] [test_closed_form_parity]: Độ lệch ||w_QR - w_SVD||: 4.2681e-15
+[2026-08-25 15:39:48] [INFO] [test_closed_form_parity]: Độ lệch ||w_NormalEq - w_SVD||: 4.0821e-15
+[2026-08-25 15:39:48] [INFO] [test_closed_form_parity]: [PASS] Ba phương pháp giải tích (Normal Eq, QR, SVD) hoàn toàn nhất quán!
+[2026-08-25 15:39:48] [INFO] [test_closed_form_parity]: Độ lệch tương đối giữa Custom GD và SVD: 5.7714e-05
+[2026-08-25 15:39:48] [INFO] [test_closed_form_parity]: [PASS] Custom GD hội tụ xuất sắc về nghiệm giải tích (Relative Error = 5.7714e-05 < 1e-3)!
+[2026-08-25 15:40:50] [INFO] [test_gradient_check]: === BẮT ĐẦU KIỂM THỬ: GRADIENT CHECK (SAI PHÂN HỮU HẠN) ===
+[2026-08-25 15:40:50] [INFO] [test_gradient_check]: --- 1. Kiểm thử trên Dữ liệu Tổng hợp (Synthetic N=500, d=20) ---
+[2026-08-25 15:40:50] [INFO] [test_gradient_check]: Synthetic - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 1.9903e-09
+[2026-08-25 15:40:50] [INFO] [test_gradient_check]: Synthetic - Sai số tương đối (Relative Difference): 6.8381e-11
+[2026-08-25 15:40:50] [INFO] [test_gradient_check]: --- 2. Kiểm thử trên Dữ liệu Thực tế (OnlineNews Train Set N=31,715, d=55) ---
+[2026-08-25 15:40:50] [INFO] [test_gradient_check]: Real Data - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 5.3398e-09
+[2026-08-25 15:40:50] [INFO] [test_gradient_check]: Real Data - Sai số tương đối (Relative Difference): 1.3392e-10
+[2026-08-25 15:40:50] [INFO] [test_gradient_check]: [PASS] Gradient Check thành công trên cả Synthetic (6.8381e-11) và Real Data (1.3392e-10) < 1.0e-07
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: === BẮT ĐẦU KIỂM THỬ: HESSIAN POSITIVE DEFINITE (TÍNH LỒI NGHIÊM NGẶT) ===
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: --- 1. Kiểm thử trên Tập Huấn Luyện Chuẩn (Train Set N=31,715) ---
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Train Hessian shape: (56, 56)
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Train lambda_min: 7.721393e-05
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Train lambda_max (Lipschitz L): 8.652639
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Train eta_max = 2/L: 0.231143
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Train kappa(H): 112060.60
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: --- 2. Kiểm thử trên Toàn bộ Dữ liệu (Full Dataset N=39,644) ---
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Full Hessian shape: (56, 56)
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Full lambda_min: 9.286977e-05
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Full lambda_max (Lipschitz L): 9.556255
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Full eta_max = 2/L: 0.209287
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: Full kappa(H): 102899.52
+[2026-08-25 15:40:50] [INFO] [test_hessian_psd]: [PASS] Ma trận Hessian Xác định dương (H > 0) trên cả Train (7.7214e-05) và Full (9.2870e-05). Hàm Loss lồi chặt toàn cục!
+[2026-08-25 15:40:50] [INFO] [test_closed_form_parity]: === BẮT ĐẦU KIỂM THỬ: CLOSED-FORM SOLVERS PARITY & GD CONVERGENCE ===
+[2026-08-25 15:40:50] [INFO] [test_closed_form_parity]: Độ lệch ||w_QR - w_SVD||: 4.2681e-15
+[2026-08-25 15:40:50] [INFO] [test_closed_form_parity]: Độ lệch ||w_NormalEq - w_SVD||: 4.0821e-15
+[2026-08-25 15:40:50] [INFO] [test_closed_form_parity]: [PASS] Ba phương pháp giải tích (Normal Eq, QR, SVD) hoàn toàn nhất quán!
+[2026-08-25 15:40:50] [INFO] [test_closed_form_parity]: Độ lệch tương đối giữa Custom GD và SVD: 5.7714e-05
+[2026-08-25 15:40:50] [INFO] [test_closed_form_parity]: [PASS] Custom GD hội tụ xuất sắc về nghiệm giải tích (Relative Error = 5.7714e-05 < 1e-3)!
+[2026-08-25 15:49:18] [INFO] [test_gradient_check]: === BẮT ĐẦU KIỂM THỬ: GRADIENT CHECK (SAI PHÂN HỮU HẠN) ===
+[2026-08-25 15:49:18] [INFO] [test_gradient_check]: --- 1. Kiểm thử trên Dữ liệu Tổng hợp (Synthetic N=500, d=20) ---
+[2026-08-25 15:49:18] [INFO] [test_gradient_check]: Synthetic - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 1.9903e-09
+[2026-08-25 15:49:18] [INFO] [test_gradient_check]: Synthetic - Sai số tương đối (Relative Difference): 6.8381e-11
+[2026-08-25 15:49:18] [INFO] [test_gradient_check]: --- 2. Kiểm thử trên Dữ liệu Thực tế (OnlineNews Train Set N=31,715, d=55) ---
+[2026-08-25 15:49:18] [INFO] [test_gradient_check]: Real Data - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 5.3398e-09
+[2026-08-25 15:49:18] [INFO] [test_gradient_check]: Real Data - Sai số tương đối (Relative Difference): 1.3392e-10
+[2026-08-25 15:49:18] [INFO] [test_gradient_check]: [PASS] Gradient Check thành công trên cả Synthetic (6.8381e-11) và Real Data (1.3392e-10) < 1.0e-07
+[2026-08-25 15:49:18] [INFO] [test_hessian_psd]: === BẮT ĐẦU KIỂM THỬ: HESSIAN POSITIVE DEFINITE (TÍNH LỒI NGHIÊM NGẶT) ===
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: --- 1. Kiểm thử trên Tập Huấn Luyện Chuẩn (Train Set N=31,715) ---
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Train Hessian shape: (56, 56)
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Train lambda_min: 7.721393e-05
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Train lambda_max (Lipschitz L): 8.652639
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Train eta_max = 2/L: 0.231143
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Train kappa(H): 112060.60
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: --- 2. Kiểm thử trên Toàn bộ Dữ liệu (Full Dataset N=39,644) ---
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Full Hessian shape: (56, 56)
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Full lambda_min: 9.286977e-05
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Full lambda_max (Lipschitz L): 9.556255
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Full eta_max = 2/L: 0.209287
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: Full kappa(H): 102899.52
+[2026-08-25 15:49:19] [INFO] [test_hessian_psd]: [PASS] Ma trận Hessian Xác định dương (H > 0) trên cả Train (7.7214e-05) và Full (9.2870e-05). Hàm Loss lồi chặt toàn cục!
+[2026-08-25 15:49:19] [INFO] [test_closed_form_parity]: === BẮT ĐẦU KIỂM THỬ: CLOSED-FORM SOLVERS PARITY & GD CONVERGENCE ===
+[2026-08-25 15:49:19] [INFO] [test_closed_form_parity]: Độ lệch ||w_QR - w_SVD||: 4.2681e-15
+[2026-08-25 15:49:19] [INFO] [test_closed_form_parity]: Độ lệch ||w_NormalEq - w_SVD||: 4.0821e-15
+[2026-08-25 15:49:19] [INFO] [test_closed_form_parity]: [PASS] Ba phương pháp giải tích (Normal Eq, QR, SVD) hoàn toàn nhất quán!
+[2026-08-25 15:49:19] [INFO] [test_closed_form_parity]: Độ lệch tương đối giữa Custom GD và SVD: 5.7714e-05
+[2026-08-25 15:49:19] [INFO] [test_closed_form_parity]: [PASS] Custom GD hội tụ xuất sắc về nghiệm giải tích (Relative Error = 5.7714e-05 < 1e-3)!
+[2026-08-25 16:03:39] [INFO] [test_gradient_check]: === BẮT ĐẦU KIỂM THỬ: GRADIENT CHECK (SAI PHÂN HỮU HẠN) ===
+[2026-08-25 16:03:39] [INFO] [test_gradient_check]: --- 1. Kiểm thử trên Dữ liệu Tổng hợp (Synthetic N=500, d=20) ---
+[2026-08-25 16:03:39] [INFO] [test_gradient_check]: Synthetic - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 1.9903e-09
+[2026-08-25 16:03:39] [INFO] [test_gradient_check]: Synthetic - Sai số tương đối (Relative Difference): 6.8381e-11
+[2026-08-25 16:03:39] [INFO] [test_gradient_check]: --- 2. Kiểm thử trên Dữ liệu Thực tế (OnlineNews Train Set N=31,715, d=55) ---
+[2026-08-25 16:03:39] [INFO] [test_gradient_check]: Real Data - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 5.3398e-09
+[2026-08-25 16:03:39] [INFO] [test_gradient_check]: Real Data - Sai số tương đối (Relative Difference): 1.3392e-10
+[2026-08-25 16:03:39] [INFO] [test_gradient_check]: [PASS] Gradient Check thành công trên cả Synthetic (6.8381e-11) và Real Data (1.3392e-10) < 1.0e-07
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: === BẮT ĐẦU KIỂM THỬ: HESSIAN POSITIVE DEFINITE (TÍNH LỒI NGHIÊM NGẶT) ===
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: --- 1. Kiểm thử trên Tập Huấn Luyện Chuẩn (Train Set N=31,715) ---
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Train Hessian shape: (56, 56)
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Train lambda_min: 7.721393e-05
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Train lambda_max (Lipschitz L): 8.652639
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Train eta_max = 2/L: 0.231143
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Train kappa(H): 112060.60
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: --- 2. Kiểm thử trên Toàn bộ Dữ liệu (Full Dataset N=39,644) ---
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Full Hessian shape: (56, 56)
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Full lambda_min: 9.286977e-05
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Full lambda_max (Lipschitz L): 9.556255
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Full eta_max = 2/L: 0.209287
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: Full kappa(H): 102899.52
+[2026-08-25 16:03:39] [INFO] [test_hessian_psd]: [PASS] Ma trận Hessian Xác định dương (H > 0) trên cả Train (7.7214e-05) và Full (9.2870e-05). Hàm Loss lồi chặt toàn cục!
+[2026-08-25 16:03:39] [INFO] [test_closed_form_parity]: === BẮT ĐẦU KIỂM THỬ: CLOSED-FORM SOLVERS PARITY & GD CONVERGENCE ===
+[2026-08-25 16:03:39] [INFO] [test_closed_form_parity]: Độ lệch ||w_QR - w_SVD||: 4.2681e-15
+[2026-08-25 16:03:39] [INFO] [test_closed_form_parity]: Độ lệch ||w_NormalEq - w_SVD||: 4.0821e-15
+[2026-08-25 16:03:39] [INFO] [test_closed_form_parity]: [PASS] Ba phương pháp giải tích (Normal Eq, QR, SVD) hoàn toàn nhất quán!
+[2026-08-25 16:03:39] [INFO] [test_closed_form_parity]: Độ lệch tương đối giữa Custom GD và SVD: 5.7714e-05
+[2026-08-25 16:03:39] [INFO] [test_closed_form_parity]: [PASS] Custom GD hội tụ xuất sắc về nghiệm giải tích (Relative Error = 5.7714e-05 < 1e-3)!
+[2026-08-25 16:08:36] [INFO] [test_gradient_check]: === BẮT ĐẦU KIỂM THỬ: GRADIENT CHECK (SAI PHÂN HỮU HẠN) ===
+[2026-08-25 16:08:36] [INFO] [test_gradient_check]: --- 1. Kiểm thử trên Dữ liệu Tổng hợp (Synthetic N=500, d=20) ---
+[2026-08-25 16:08:36] [INFO] [test_gradient_check]: Synthetic - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 1.9903e-09
+[2026-08-25 16:08:36] [INFO] [test_gradient_check]: Synthetic - Sai số tương đối (Relative Difference): 6.8381e-11
+[2026-08-25 16:08:36] [INFO] [test_gradient_check]: --- 2. Kiểm thử trên Dữ liệu Thực tế (OnlineNews Train Set N=31,715, d=55) ---
+[2026-08-25 16:08:36] [INFO] [test_gradient_check]: Real Data - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 5.3398e-09
+[2026-08-25 16:08:36] [INFO] [test_gradient_check]: Real Data - Sai số tương đối (Relative Difference): 1.3392e-10
+[2026-08-25 16:08:36] [INFO] [test_gradient_check]: [PASS] Gradient Check thành công trên cả Synthetic (6.8381e-11) và Real Data (1.3392e-10) < 1.0e-07
+[2026-08-25 16:08:36] [INFO] [test_hessian_psd]: === BẮT ĐẦU KIỂM THỬ: HESSIAN POSITIVE DEFINITE (TÍNH LỒI NGHIÊM NGẶT) ===
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: --- 1. Kiểm thử trên Tập Huấn Luyện Chuẩn (Train Set N=31,715) ---
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Train Hessian shape: (56, 56)
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Train lambda_min: 7.721393e-05
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Train lambda_max (Lipschitz L): 8.652639
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Train eta_max = 2/L: 0.231143
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Train kappa(H): 112060.60
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: --- 2. Kiểm thử trên Toàn bộ Dữ liệu (Full Dataset N=39,644) ---
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Full Hessian shape: (56, 56)
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Full lambda_min: 9.286977e-05
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Full lambda_max (Lipschitz L): 9.556255
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Full eta_max = 2/L: 0.209287
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: Full kappa(H): 102899.52
+[2026-08-25 16:08:37] [INFO] [test_hessian_psd]: [PASS] Ma trận Hessian Xác định dương (H > 0) trên cả Train (7.7214e-05) và Full (9.2870e-05). Hàm Loss lồi chặt toàn cục!
+[2026-08-25 16:08:37] [INFO] [test_closed_form_parity]: === BẮT ĐẦU KIỂM THỬ: CLOSED-FORM SOLVERS PARITY & GD CONVERGENCE ===
+[2026-08-25 16:08:37] [INFO] [test_closed_form_parity]: Độ lệch ||w_QR - w_SVD||: 4.2681e-15
+[2026-08-25 16:08:37] [INFO] [test_closed_form_parity]: Độ lệch ||w_NormalEq - w_SVD||: 4.0821e-15
+[2026-08-25 16:08:37] [INFO] [test_closed_form_parity]: [PASS] Ba phương pháp giải tích (Normal Eq, QR, SVD) hoàn toàn nhất quán!
+[2026-08-25 16:08:37] [INFO] [test_closed_form_parity]: Độ lệch tương đối giữa Custom GD và SVD: 5.7714e-05
+[2026-08-25 16:08:37] [INFO] [test_closed_form_parity]: [PASS] Custom GD hội tụ xuất sắc về nghiệm giải tích (Relative Error = 5.7714e-05 < 1e-3)!
+[2026-08-25 16:25:32] [INFO] [test_gradient_check]: === BẮT ĐẦU KIỂM THỬ: GRADIENT CHECK (SAI PHÂN HỮU HẠN) ===
+[2026-08-25 16:25:32] [INFO] [test_gradient_check]: --- 1. Kiểm thử trên Dữ liệu Tổng hợp (Synthetic N=500, d=20) ---
+[2026-08-25 16:25:32] [INFO] [test_gradient_check]: Synthetic - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 1.9903e-09
+[2026-08-25 16:25:32] [INFO] [test_gradient_check]: Synthetic - Sai số tương đối (Relative Difference): 6.8381e-11
+[2026-08-25 16:25:32] [INFO] [test_gradient_check]: --- 2. Kiểm thử trên Dữ liệu Thực tế (OnlineNews Train Set N=31,715, d=55) ---
+[2026-08-25 16:25:32] [INFO] [test_gradient_check]: Real Data - Chuẩn sai số tuyệt đối ||grad_ana - grad_num||: 5.3398e-09
+[2026-08-25 16:25:32] [INFO] [test_gradient_check]: Real Data - Sai số tương đối (Relative Difference): 1.3392e-10
+[2026-08-25 16:25:32] [INFO] [test_gradient_check]: [PASS] Gradient Check thành công trên cả Synthetic (6.8381e-11) và Real Data (1.3392e-10) < 1.0e-07
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: === BẮT ĐẦU KIỂM THỬ: HESSIAN POSITIVE DEFINITE (TÍNH LỒI NGHIÊM NGẶT) ===
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: --- 1. Kiểm thử trên Tập Huấn Luyện Chuẩn (Train Set N=31,715) ---
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Train Hessian shape: (56, 56)
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Train lambda_min: 7.721393e-05
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Train lambda_max (Lipschitz L): 8.652639
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Train eta_max = 2/L: 0.231143
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Train kappa(H): 112060.60
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: --- 2. Kiểm thử trên Toàn bộ Dữ liệu (Full Dataset N=39,644) ---
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Full Hessian shape: (56, 56)
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Full lambda_min: 9.286977e-05
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Full lambda_max (Lipschitz L): 9.556255
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Full eta_max = 2/L: 0.209287
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: Full kappa(H): 102899.52
+[2026-08-25 16:25:32] [INFO] [test_hessian_psd]: [PASS] Ma trận Hessian Xác định dương (H > 0) trên cả Train (7.7214e-05) và Full (9.2870e-05). Hàm Loss lồi chặt toàn cục!
+[2026-08-25 16:25:32] [INFO] [test_closed_form_parity]: === BẮT ĐẦU KIỂM THỬ: CLOSED-FORM SOLVERS PARITY & GD CONVERGENCE ===
+[2026-08-25 16:25:32] [INFO] [test_closed_form_parity]: Độ lệch ||w_QR - w_SVD||: 4.2681e-15
+[2026-08-25 16:25:32] [INFO] [test_closed_form_parity]: Độ lệch ||w_NormalEq - w_SVD||: 4.0821e-15
+[2026-08-25 16:25:32] [INFO] [test_closed_form_parity]: [PASS] Ba phương pháp giải tích (Normal Eq, QR, SVD) hoàn toàn nhất quán!
+[2026-08-25 16:25:32] [INFO] [test_closed_form_parity]: Độ lệch tương đối giữa Custom GD và SVD: 5.7714e-05
+[2026-08-25 16:25:32] [INFO] [test_closed_form_parity]: [PASS] Custom GD hội tụ xuất sắc về nghiệm giải tích (Relative Error = 5.7714e-05 < 1e-3)!

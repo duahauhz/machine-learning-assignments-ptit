@@ -1,0 +1,66 @@
+[2026-08-25 15:01:45] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:01:45] [INFO] [pipeline_execution]: KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 1 (ONLINE NEWS)
+[2026-08-25 15:01:45] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:01:45] [INFO] [pipeline_execution]: [PHẦN 1/2] Đang chạy bộ kiểm thử toán học (Unit Tests)...
+[2026-08-25 15:01:45] [INFO] [pipeline_execution]: TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN (PASS 100%)!
+[2026-08-25 15:01:45] [INFO] [pipeline_execution]: [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+[2026-08-25 15:04:33] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:04:33] [INFO] [pipeline_execution]: HOÀN TẤT TOÀN BỘ PIPELINE TRONG: 168.80 GIÂY
+[2026-08-25 15:04:33] [INFO] [pipeline_execution]: Tất cả hình ảnh đã xuất vào: reports/figures/
+[2026-08-25 15:04:33] [INFO] [pipeline_execution]: Tất cả bảng dữ liệu đã xuất vào: reports/tables/
+[2026-08-25 15:04:33] [INFO] [pipeline_execution]: Tất cả nhật ký đã xuất vào: logs/
+[2026-08-25 15:04:33] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:40:50] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:40:50] [INFO] [pipeline_execution]: KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 1 (ONLINE NEWS)
+[2026-08-25 15:40:50] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:40:50] [INFO] [pipeline_execution]: [PHẦN 1/2] Đang chạy bộ kiểm thử toán học (Unit Tests)...
+[2026-08-25 15:40:50] [INFO] [pipeline_execution]: TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN (PASS 100%)!
+[2026-08-25 15:40:50] [INFO] [pipeline_execution]: [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+[2026-08-25 15:42:03] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:42:03] [INFO] [pipeline_execution]: HOÀN TẤT TOÀN BỘ PIPELINE TRONG: 73.49 GIÂY
+[2026-08-25 15:42:03] [INFO] [pipeline_execution]: Tất cả hình ảnh đã xuất vào: reports/figures/
+[2026-08-25 15:42:03] [INFO] [pipeline_execution]: Tất cả bảng dữ liệu đã xuất vào: reports/tables/
+[2026-08-25 15:42:03] [INFO] [pipeline_execution]: Tất cả nhật ký đã xuất vào: logs/
+[2026-08-25 15:42:03] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:49:18] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:49:18] [INFO] [pipeline_execution]: KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 1 (ONLINE NEWS)
+[2026-08-25 15:49:18] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:49:18] [INFO] [pipeline_execution]: [PHẦN 1/2] Đang chạy bộ kiểm thử toán học (Unit Tests)...
+[2026-08-25 15:49:19] [INFO] [pipeline_execution]: TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN (PASS 100%)!
+[2026-08-25 15:49:19] [INFO] [pipeline_execution]: [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+[2026-08-25 15:50:37] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 15:50:37] [INFO] [pipeline_execution]: HOÀN TẤT TOÀN BỘ PIPELINE TRONG: 78.54 GIÂY
+[2026-08-25 15:50:37] [INFO] [pipeline_execution]: Tất cả hình ảnh đã xuất vào: reports/figures/
+[2026-08-25 15:50:37] [INFO] [pipeline_execution]: Tất cả bảng dữ liệu đã xuất vào: reports/tables/
+[2026-08-25 15:50:37] [INFO] [pipeline_execution]: Tất cả nhật ký đã xuất vào: logs/
+[2026-08-25 15:50:37] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:03:39] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:03:39] [INFO] [pipeline_execution]: KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 1 (ONLINE NEWS)
+[2026-08-25 16:03:39] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:03:39] [INFO] [pipeline_execution]: [PHẦN 1/2] Đang chạy bộ kiểm thử toán học (Unit Tests)...
+[2026-08-25 16:03:39] [INFO] [pipeline_execution]: TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN (PASS 100%)!
+[2026-08-25 16:03:39] [INFO] [pipeline_execution]: [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+[2026-08-25 16:08:36] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:08:36] [INFO] [pipeline_execution]: KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 1 (ONLINE NEWS)
+[2026-08-25 16:08:36] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:08:36] [INFO] [pipeline_execution]: [PHẦN 1/2] Đang chạy bộ kiểm thử toán học (Unit Tests)...
+[2026-08-25 16:08:37] [INFO] [pipeline_execution]: TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN (PASS 100%)!
+[2026-08-25 16:08:37] [INFO] [pipeline_execution]: [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+[2026-08-25 16:10:15] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:10:15] [INFO] [pipeline_execution]: HOÀN TẤT TOÀN BỘ PIPELINE TRONG: 98.98 GIÂY
+[2026-08-25 16:10:15] [INFO] [pipeline_execution]: Tất cả hình ảnh đã xuất vào: reports/figures/
+[2026-08-25 16:10:15] [INFO] [pipeline_execution]: Tất cả bảng dữ liệu đã xuất vào: reports/tables/
+[2026-08-25 16:10:15] [INFO] [pipeline_execution]: Tất cả nhật ký đã xuất vào: logs/
+[2026-08-25 16:10:15] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:25:32] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:25:32] [INFO] [pipeline_execution]: KHỞI CHẠY TOÀN BỘ PIPELINE THỰC NGHIỆM VÀ KIỂM THỬ BÀI 1 (ONLINE NEWS)
+[2026-08-25 16:25:32] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:25:32] [INFO] [pipeline_execution]: [PHẦN 1/2] Đang chạy bộ kiểm thử toán học (Unit Tests)...
+[2026-08-25 16:25:32] [INFO] [pipeline_execution]: TẤT CẢ UNIT TESTS TOÁN HỌC ĐÃ ĐẠT CHUẨN (PASS 100%)!
+[2026-08-25 16:25:32] [INFO] [pipeline_execution]: [PHẦN 2/2] Đang chạy các kịch bản thực nghiệm khoa học...
+[2026-08-25 16:27:57] [INFO] [pipeline_execution]: ================================================================================
+[2026-08-25 16:27:57] [INFO] [pipeline_execution]: HOÀN TẤT TOÀN BỘ PIPELINE TRONG: 144.82 GIÂY
+[2026-08-25 16:27:57] [INFO] [pipeline_execution]: Tất cả hình ảnh đã xuất vào: reports/figures/
+[2026-08-25 16:27:57] [INFO] [pipeline_execution]: Tất cả bảng dữ liệu đã xuất vào: reports/tables/
+[2026-08-25 16:27:57] [INFO] [pipeline_execution]: Tất cả nhật ký đã xuất vào: logs/
+[2026-08-25 16:27:57] [INFO] [pipeline_execution]: ================================================================================

@@ -1,0 +1,546 @@
+2026-08-25 18:26:09 | INFO    | experiments | ================================================================================
+2026-08-25 18:26:09 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 1: BASIS COMPLEXITY & OVERFITTING TRÊN OLS
+2026-08-25 18:26:09 | INFO    | experiments | ================================================================================
+2026-08-25 18:26:09 | INFO    | experiments | Kích thước tập Train: (31715, 55), Tập Test: (7929, 55)
+2026-08-25 18:26:09 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 0 (Linear Baseline) ---
+2026-08-25 18:26:09 | INFO    | experiments | Số chiều đặc trưng M: 55
+2026-08-25 18:26:09 | INFO    | experiments | [Level 0 (Linear Baseline)] Train R2: 0.1250, Test R2: 0.1179 | Train RMSE: 0.8745, Test RMSE: 0.8481
+2026-08-25 18:26:09 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 1 (Domain Interactions) ---
+2026-08-25 18:26:09 | INFO    | experiments | Số chiều đặc trưng M: 126
+2026-08-25 18:26:09 | INFO    | experiments | [Level 1 (Domain Interactions)] Train R2: 0.1333, Test R2: 0.1239 | Train RMSE: 0.8703, Test RMSE: 0.8452
+2026-08-25 18:26:09 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 2 (Filtered Quadratic) ---
+2026-08-25 18:26:09 | INFO    | experiments | Số chiều đặc trưng M: 350
+2026-08-25 18:26:09 | INFO    | experiments | [Level 2 (Filtered Quadratic)] Train R2: 0.1661, Test R2: 0.1309 | Train RMSE: 0.8537, Test RMSE: 0.8418
+2026-08-25 18:26:09 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 3 (Full Poly Pruned) ---
+2026-08-25 18:26:10 | INFO    | experiments | Số chiều đặc trưng M: 1553
+2026-08-25 18:26:12 | INFO    | experiments | [Level 3 (Full Poly Pruned)] Train R2: 0.2189, Test R2: 0.0887 | Train RMSE: 0.8262, Test RMSE: 0.8620
+2026-08-25 18:26:12 | INFO    | experiments | Đã lưu kết quả thực nghiệm 1 vào: reports\tables\basis_complexity_comparison.csv
+2026-08-25 18:26:13 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 1 vào: reports\figures\01_basis_complexity_overfitting_curve.png
+2026-08-25 18:26:13 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+
+2026-08-25 18:26:13 | INFO    | experiments | ================================================================================
+2026-08-25 18:26:13 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 2: REGULARIZATION PATHS (RIDGE vs LASSO vs ELASTIC NET)
+2026-08-25 18:26:13 | INFO    | experiments | ================================================================================
+2026-08-25 18:26:13 | INFO    | experiments | Huấn luyện Paths trên không gian Level 1 (N=31715, M=126)
+2026-08-25 18:26:13 | INFO    | experiments | Đang tính Ridge Regularization Path...
+2026-08-25 18:26:13 | INFO    | experiments | Đang tính LASSO Regularization Path...
+2026-08-25 18:26:24 | INFO    | experiments | Đang tính Elastic Net Regularization Path (l1_ratio=0.5)...
+2026-08-25 18:26:37 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 2 vào: reports\figures\02_regularization_paths_ridge_lasso.png
+2026-08-25 18:26:37 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+
+2026-08-25 18:26:37 | INFO    | experiments | ================================================================================
+2026-08-25 18:26:37 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 3: MODEL SELECTION & FAIR BENCHMARK (5-FOLD TIME-SERIES CV)
+2026-08-25 18:26:37 | INFO    | experiments | ================================================================================
+2026-08-25 18:26:39 | INFO    | experiments | 
+--- BẮT ĐẦU 5-FOLD TIME-SERIES CV TÌM SIÊU THAM SỐ TỐI ƯU ---
+2026-08-25 18:26:39 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 0 (M = 55)...
+2026-08-25 18:26:39 | INFO    | experiments |    [Level 0 Ridge] Best alpha: 0.0161 | CV R2: 0.0901 | Time: 0.243s
+2026-08-25 18:26:53 | INFO    | experiments |    [Level 0 LASSO] Best alpha: 0.002154 | CV R2: 0.0928 | Sparsity: 16.0% | Time: 13.709s
+2026-08-25 18:26:53 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 1 (M = 126)...
+2026-08-25 18:26:54 | INFO    | experiments |    [Level 1 Ridge] Best alpha: 0.0418 | CV R2: 0.0824 | Time: 0.496s
+2026-08-25 18:29:09 | INFO    | experiments |    [Level 1 LASSO] Best alpha: 0.006813 | CV R2: 0.0890 | Sparsity: 45.1% | Time: 135.315s
+2026-08-25 18:29:09 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 2 (M = 350)...
+2026-08-25 18:29:10 | INFO    | experiments |    [Level 2 Ridge] Best alpha: 0.1743 | CV R2: 0.0951 | Time: 1.447s
+2026-08-25 21:01:14 | INFO    | experiments | ================================================================================
+2026-08-25 21:01:14 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 1: BASIS COMPLEXITY & OVERFITTING TRÊN OLS
+2026-08-25 21:01:14 | INFO    | experiments | ================================================================================
+2026-08-25 21:01:14 | INFO    | experiments | Kích thước tập Train: (31715, 55), Tập Test: (7929, 55)
+2026-08-25 21:01:14 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 0 (Linear Baseline) ---
+2026-08-25 21:01:14 | INFO    | experiments | Số chiều đặc trưng M: 55
+2026-08-25 21:01:14 | INFO    | experiments | [Level 0 (Linear Baseline)] Train R2: 0.1250, Test R2: 0.1179 | Train RMSE: 0.8745, Test RMSE: 0.8481
+2026-08-25 21:01:14 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 1 (Domain Interactions) ---
+2026-08-25 21:01:14 | INFO    | experiments | Số chiều đặc trưng M: 126
+2026-08-25 21:01:15 | INFO    | experiments | [Level 1 (Domain Interactions)] Train R2: 0.1333, Test R2: 0.1239 | Train RMSE: 0.8703, Test RMSE: 0.8452
+2026-08-25 21:01:15 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 2 (Filtered Quadratic) ---
+2026-08-25 21:01:15 | INFO    | experiments | Số chiều đặc trưng M: 350
+2026-08-25 21:01:15 | INFO    | experiments | [Level 2 (Filtered Quadratic)] Train R2: 0.1661, Test R2: 0.1309 | Train RMSE: 0.8537, Test RMSE: 0.8418
+2026-08-25 21:01:15 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 3 (Full Poly Pruned) ---
+2026-08-25 21:01:17 | INFO    | experiments | Số chiều đặc trưng M: 1553
+2026-08-25 21:01:19 | INFO    | experiments | [Level 3 (Full Poly Pruned)] Train R2: 0.2189, Test R2: 0.0887 | Train RMSE: 0.8262, Test RMSE: 0.8620
+2026-08-25 21:01:19 | INFO    | experiments | Đã lưu kết quả thực nghiệm 1 vào: reports\tables\basis_complexity_comparison.csv
+2026-08-25 21:01:21 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 1 vào: reports\figures\01_basis_complexity_overfitting_curve.png
+2026-08-25 21:01:21 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+
+2026-08-25 21:01:21 | INFO    | experiments | ================================================================================
+2026-08-25 21:01:21 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 2: REGULARIZATION PATHS (RIDGE vs LASSO vs ELASTIC NET)
+2026-08-25 21:01:21 | INFO    | experiments | ================================================================================
+2026-08-25 21:01:21 | INFO    | experiments | Huấn luyện Paths trên không gian Level 1 (N=31715, M=126)
+2026-08-25 21:01:21 | INFO    | experiments | Đang tính Ridge Regularization Path...
+2026-08-25 21:01:21 | INFO    | experiments | Đang tính LASSO Regularization Path...
+2026-08-25 21:01:34 | INFO    | experiments | Đang tính Elastic Net Regularization Path (l1_ratio=0.5)...
+2026-08-25 21:01:50 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 2 vào: reports\figures\02_regularization_paths_ridge_lasso.png
+2026-08-25 21:01:50 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+
+2026-08-25 21:01:50 | INFO    | experiments | ================================================================================
+2026-08-25 21:01:50 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 3: MODEL SELECTION & FAIR BENCHMARK (5-FOLD TIME-SERIES CV)
+2026-08-25 21:01:50 | INFO    | experiments | ================================================================================
+2026-08-25 21:01:52 | INFO    | experiments | 
+--- BẮT ĐẦU 5-FOLD TIME-SERIES CV TÌM SIÊU THAM SỐ TỐI ƯU ---
+2026-08-25 21:01:52 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 0 (M = 55)...
+2026-08-25 21:01:52 | INFO    | experiments |    [Level 0 Ridge] Best alpha: 0.0161 | CV R2: 0.0901 | Time: 0.218s
+2026-08-25 21:02:10 | INFO    | experiments |    [Level 0 LASSO] Best alpha: 0.002154 | CV R2: 0.0928 | Sparsity: 16.0% | Time: 17.134s
+2026-08-25 21:02:10 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 1 (M = 126)...
+2026-08-25 21:02:10 | INFO    | experiments |    [Level 1 Ridge] Best alpha: 0.0418 | CV R2: 0.0824 | Time: 0.485s
+2026-08-25 21:05:08 | INFO    | experiments |    [Level 1 LASSO] Best alpha: 0.006813 | CV R2: 0.0890 | Sparsity: 45.1% | Time: 177.633s
+2026-08-25 21:05:08 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 2 (M = 350)...
+2026-08-25 21:05:09 | INFO    | experiments |    [Level 2 Ridge] Best alpha: 0.1743 | CV R2: 0.0951 | Time: 1.482s
+2026-08-25 21:29:03 | INFO    | experiments |    [Level 2 LASSO] Best alpha: 0.006813 | CV R2: 0.1011 | Sparsity: 65.5% | Time: 1434.057s
+2026-08-25 21:29:03 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 3 (M = 1553)...
+2026-08-25 21:29:19 | INFO    | experiments |    [Level 3 Ridge] Best alpha: 1.1721 | CV R2: 0.0944 | Time: 15.720s
+2026-08-25 23:39:14 | INFO    | experiments | ================================================================================
+2026-08-25 23:39:14 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 1: BASIS COMPLEXITY & OVERFITTING TRÊN OLS
+2026-08-25 23:39:14 | INFO    | experiments | ================================================================================
+2026-08-25 23:39:15 | INFO    | experiments | Kích thước tập Train: (31715, 55), Tập Test: (7929, 55)
+2026-08-25 23:39:15 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 0 (Linear Baseline) ---
+2026-08-25 23:39:15 | INFO    | experiments | Số chiều đặc trưng M: 55
+2026-08-25 23:39:15 | INFO    | experiments | [Level 0 (Linear Baseline)] Train R2: 0.1250, Test R2: 0.1179 | Train RMSE: 0.8745, Test RMSE: 0.8481
+2026-08-25 23:39:15 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 1 (Domain Interactions) ---
+2026-08-25 23:39:15 | INFO    | experiments | Số chiều đặc trưng M: 126
+2026-08-25 23:39:15 | INFO    | experiments | [Level 1 (Domain Interactions)] Train R2: 0.1333, Test R2: 0.1239 | Train RMSE: 0.8703, Test RMSE: 0.8452
+2026-08-25 23:39:15 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 2 (Filtered Quadratic) ---
+2026-08-25 23:39:15 | INFO    | experiments | Số chiều đặc trưng M: 350
+2026-08-25 23:39:16 | INFO    | experiments | [Level 2 (Filtered Quadratic)] Train R2: 0.1661, Test R2: 0.1309 | Train RMSE: 0.8537, Test RMSE: 0.8418
+2026-08-25 23:39:16 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 3 (Full Poly Pruned) ---
+2026-08-25 23:39:17 | INFO    | experiments | Số chiều đặc trưng M: 1553
+2026-08-25 23:39:19 | INFO    | experiments | [Level 3 (Full Poly Pruned)] Train R2: 0.2189, Test R2: 0.0887 | Train RMSE: 0.8262, Test RMSE: 0.8620
+2026-08-25 23:39:19 | INFO    | experiments | Đã lưu kết quả thực nghiệm 1 vào: reports\tables\basis_complexity_comparison.csv
+2026-08-25 23:39:20 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 1 vào: reports\figures\01_basis_complexity_overfitting_curve.png
+2026-08-25 23:39:20 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+
+2026-08-25 23:39:20 | INFO    | experiments | ================================================================================
+2026-08-25 23:39:20 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 2: REGULARIZATION PATHS (RIDGE vs LASSO vs ELASTIC NET)
+2026-08-25 23:39:20 | INFO    | experiments | ================================================================================
+2026-08-25 23:39:21 | INFO    | experiments | Huấn luyện Paths trên không gian Level 1 (N=31715, M=126)
+2026-08-25 23:39:21 | INFO    | experiments | Đang tính Ridge Regularization Path...
+2026-08-25 23:39:21 | INFO    | experiments | Đang tính LASSO Regularization Path...
+2026-08-25 23:39:24 | INFO    | experiments | Đang tính Elastic Net Regularization Path (l1_ratio=0.5)...
+2026-08-25 23:39:27 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 2 vào: reports\figures\02_regularization_paths_ridge_lasso.png
+2026-08-25 23:39:27 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+
+2026-08-25 23:39:27 | INFO    | experiments | ================================================================================
+2026-08-25 23:39:27 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 3: MODEL SELECTION & FAIR BENCHMARK (5-FOLD TIME-SERIES CV)
+2026-08-25 23:39:27 | INFO    | experiments | ================================================================================
+2026-08-25 23:39:30 | INFO    | experiments | 
+--- BẮT ĐẦU 5-FOLD TIME-SERIES CV TÌM SIÊU THAM SỐ TỐI ƯU ---
+2026-08-25 23:39:30 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 0 (M = 55)...
+2026-08-25 23:39:30 | INFO    | experiments |    [Level 0 Ridge] Best alpha: 0.0161 | CV R2: 0.0901 | Time: 0.519s
+2026-08-25 23:39:35 | INFO    | experiments |    [Level 0 LASSO] Best alpha: 0.001468 | CV R2: 0.0928 | Sparsity: 14.5% | Time: 4.374s
+2026-08-25 23:39:35 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 1 (M = 126)...
+2026-08-25 23:39:36 | INFO    | experiments |    [Level 1 Ridge] Best alpha: 0.0418 | CV R2: 0.0824 | Time: 0.819s
+2026-08-25 23:39:41 | INFO    | experiments |    [Level 1 LASSO] Best alpha: 0.006813 | CV R2: 0.0890 | Sparsity: 44.8% | Time: 5.710s
+2026-08-25 23:39:41 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 2 (M = 350)...
+2026-08-25 23:39:43 | INFO    | experiments |    [Level 2 Ridge] Best alpha: 0.1743 | CV R2: 0.0951 | Time: 1.978s
+2026-08-25 23:39:51 | INFO    | experiments |    [Level 2 LASSO] Best alpha: 0.004642 | CV R2: 0.1013 | Sparsity: 43.7% | Time: 7.504s
+2026-08-25 23:39:51 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 3 (M = 1553)...
+2026-08-25 23:40:05 | INFO    | experiments |    [Level 3 Ridge] Best alpha: 1.1721 | CV R2: 0.0944 | Time: 14.237s
+2026-08-25 23:40:36 | INFO    | experiments |    [Level 3 LASSO] Best alpha: 0.021544 | CV R2: 0.0958 | Sparsity: 89.2% | Time: 30.953s
+2026-08-25 23:40:36 | INFO    | experiments | Đã lưu kết quả Cross-Validation vào: reports/tables/cross_validation_tuning_results.csv
+2026-08-25 23:40:36 | INFO    | experiments | 
+--- MỞ TẬP TEST ĐÁNH GIÁ ĐỐI CHỨNG CÔNG BẰNG ĐA CHIỀU ---
+2026-08-25 23:41:29 | INFO    | experiments | ================================================================================
+2026-08-25 23:41:29 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 1: BASIS COMPLEXITY & OVERFITTING TRÊN OLS
+2026-08-25 23:41:29 | INFO    | experiments | ================================================================================
+2026-08-25 23:41:30 | INFO    | experiments | Kích thước tập Train: (31715, 55), Tập Test: (7929, 55)
+2026-08-25 23:41:30 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 0 (Linear Baseline) ---
+2026-08-25 23:41:30 | INFO    | experiments | Số chiều đặc trưng M: 55
+2026-08-25 23:41:30 | INFO    | experiments | [Level 0 (Linear Baseline)] Train R2: 0.1250, Test R2: 0.1179 | Train RMSE: 0.8745, Test RMSE: 0.8481
+2026-08-25 23:41:30 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 1 (Domain Interactions) ---
+2026-08-25 23:41:30 | INFO    | experiments | Số chiều đặc trưng M: 126
+2026-08-25 23:41:30 | INFO    | experiments | [Level 1 (Domain Interactions)] Train R2: 0.1333, Test R2: 0.1239 | Train RMSE: 0.8703, Test RMSE: 0.8452
+2026-08-25 23:41:30 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 2 (Filtered Quadratic) ---
+2026-08-25 23:41:30 | INFO    | experiments | Số chiều đặc trưng M: 350
+2026-08-25 23:41:30 | INFO    | experiments | [Level 2 (Filtered Quadratic)] Train R2: 0.1661, Test R2: 0.1309 | Train RMSE: 0.8537, Test RMSE: 0.8418
+2026-08-25 23:41:30 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 3 (Full Poly Pruned) ---
+2026-08-25 23:41:31 | INFO    | experiments | Số chiều đặc trưng M: 1553
+2026-08-25 23:41:33 | INFO    | experiments | [Level 3 (Full Poly Pruned)] Train R2: 0.2189, Test R2: 0.0887 | Train RMSE: 0.8262, Test RMSE: 0.8620
+2026-08-25 23:41:33 | INFO    | experiments | Đã lưu kết quả thực nghiệm 1 vào: reports\tables\basis_complexity_comparison.csv
+2026-08-25 23:41:34 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 1 vào: reports\figures\01_basis_complexity_overfitting_curve.png
+2026-08-25 23:41:34 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+
+2026-08-25 23:41:34 | INFO    | experiments | ================================================================================
+2026-08-25 23:41:34 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 2: REGULARIZATION PATHS (RIDGE vs LASSO vs ELASTIC NET)
+2026-08-25 23:41:34 | INFO    | experiments | ================================================================================
+2026-08-25 23:41:34 | INFO    | experiments | Huấn luyện Paths trên không gian Level 1 (N=31715, M=126)
+2026-08-25 23:41:34 | INFO    | experiments | Đang tính Ridge Regularization Path...
+2026-08-25 23:41:34 | INFO    | experiments | Đang tính LASSO Regularization Path...
+2026-08-25 23:41:37 | INFO    | experiments | Đang tính Elastic Net Regularization Path (l1_ratio=0.5)...
+2026-08-25 23:41:39 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 2 vào: reports\figures\02_regularization_paths_ridge_lasso.png
+2026-08-25 23:41:39 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+
+2026-08-25 23:41:39 | INFO    | experiments | ================================================================================
+2026-08-25 23:41:39 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 3: MODEL SELECTION & FAIR BENCHMARK (5-FOLD TIME-SERIES CV)
+2026-08-25 23:41:39 | INFO    | experiments | ================================================================================
+2026-08-25 23:41:41 | INFO    | experiments | 
+--- BẮT ĐẦU 5-FOLD TIME-SERIES CV TÌM SIÊU THAM SỐ TỐI ƯU ---
+2026-08-25 23:41:41 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 0 (M = 55)...
+2026-08-25 23:41:42 | INFO    | experiments |    [Level 0 Ridge] Best alpha: 0.0161 | CV R2: 0.0901 | Time: 0.217s
+2026-08-25 23:41:45 | INFO    | experiments |    [Level 0 LASSO] Best alpha: 0.001468 | CV R2: 0.0928 | Sparsity: 14.5% | Time: 3.508s
+2026-08-25 23:41:45 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 1 (M = 126)...
+2026-08-25 23:41:46 | INFO    | experiments |    [Level 1 Ridge] Best alpha: 0.0418 | CV R2: 0.0824 | Time: 0.524s
+2026-08-25 23:41:53 | INFO    | experiments |    [Level 1 LASSO] Best alpha: 0.006813 | CV R2: 0.0890 | Sparsity: 44.8% | Time: 6.891s
+2026-08-25 23:41:53 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 2 (M = 350)...
+2026-08-25 23:41:54 | INFO    | experiments |    [Level 2 Ridge] Best alpha: 0.1743 | CV R2: 0.0951 | Time: 1.557s
+2026-08-25 23:42:00 | INFO    | experiments |    [Level 2 LASSO] Best alpha: 0.010000 | CV R2: 0.1007 | Sparsity: 71.8% | Time: 6.034s
+2026-08-25 23:42:00 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 3 (M = 1553)...
+2026-08-25 23:42:11 | INFO    | experiments |    [Level 3 Ridge] Best alpha: 1.1721 | CV R2: 0.0944 | Time: 11.052s
+2026-08-25 23:42:37 | INFO    | experiments |    [Level 3 LASSO] Best alpha: 0.014678 | CV R2: 0.0964 | Sparsity: 73.6% | Time: 25.757s
+2026-08-25 23:42:37 | INFO    | experiments | Đã lưu kết quả Cross-Validation vào: reports/tables/cross_validation_tuning_results.csv
+2026-08-25 23:42:37 | INFO    | experiments | 
+--- MỞ TẬP TEST ĐÁNH GIÁ ĐỐI CHỨNG CÔNG BẰNG ĐA CHIỀU ---
+2026-08-25 23:42:42 | INFO    | experiments | Đã lưu bảng Benchmark đối chứng công bằng vào: reports\tables\fair_benchmark_test_results.csv
+2026-08-25 23:42:43 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 3 vào: reports\figures\03_coefficient_stability_and_sparsity.png
+2026-08-25 23:42:43 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+
+2026-08-25 23:42:43 | INFO    | experiments | ================================================================================
+2026-08-25 23:42:43 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI & ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-25 23:42:43 | INFO    | experiments | ================================================================================
+2026-08-25 23:42:43 | INFO    | experiments | --- Trích xuất danh sách đặc trưng được chọn lọc bởi LASSO ---
+2026-08-25 23:42:43 | INFO    | experiments | Đã lưu danh sách 90 đặc trưng được chọn lọc vào: reports/tables/lasso_selected_features.csv
+2026-08-25 23:42:43 | INFO    | experiments | --- Phân rã Waterfall đóng góp phi tuyến cục bộ ---
+2026-08-25 23:42:44 | INFO    | experiments | Đã lưu biểu đồ Waterfall vào: reports\figures\04_local_nonlinear_waterfall.png
+2026-08-25 23:42:44 | INFO    | experiments | --- Tái chẩn đoán Phần dư Gauss-Markov ---
+2026-08-25 23:42:44 | INFO    | experiments | Đã lưu bảng chẩn đoán phần dư vào: reports/tables/residual_diagnostics_comparison.csv
+2026-08-25 23:42:45 | INFO    | experiments | Đã lưu biểu đồ chẩn đoán phần dư vào: reports\figures\05_residuals_vs_fitted_post_regularization.png
+2026-08-25 23:42:45 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+
+2026-08-26 00:05:26 | INFO    | experiments | ================================================================================
+2026-08-26 00:05:26 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 1: BASIS COMPLEXITY & OVERFITTING TRÊN OLS
+2026-08-26 00:05:26 | INFO    | experiments | ================================================================================
+2026-08-26 00:05:27 | INFO    | experiments | Kích thước tập Train: (31715, 55), Tập Test: (7929, 55)
+2026-08-26 00:05:27 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 0 (Linear Baseline) ---
+2026-08-26 00:05:27 | INFO    | experiments | Số chiều đặc trưng M: 55
+2026-08-26 00:05:27 | INFO    | experiments | [Level 0 (Linear Baseline)] Train R2: 0.1250, Test R2: 0.1179 | Train RMSE: 0.8745, Test RMSE: 0.8481
+2026-08-26 00:05:27 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 1 (Domain Interactions) ---
+2026-08-26 00:05:27 | INFO    | experiments | Số chiều đặc trưng M: 126
+2026-08-26 00:05:27 | INFO    | experiments | [Level 1 (Domain Interactions)] Train R2: 0.1333, Test R2: 0.1239 | Train RMSE: 0.8703, Test RMSE: 0.8452
+2026-08-26 00:05:27 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 2 (Filtered Quadratic) ---
+2026-08-26 00:05:27 | INFO    | experiments | Số chiều đặc trưng M: 350
+2026-08-26 00:05:27 | INFO    | experiments | [Level 2 (Filtered Quadratic)] Train R2: 0.1661, Test R2: 0.1309 | Train RMSE: 0.8537, Test RMSE: 0.8418
+2026-08-26 00:05:27 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 3 (Full Poly Pruned) ---
+2026-08-26 00:05:28 | INFO    | experiments | Số chiều đặc trưng M: 1553
+2026-08-26 00:05:31 | INFO    | experiments | [Level 3 (Full Poly Pruned)] Train R2: 0.2189, Test R2: 0.0887 | Train RMSE: 0.8262, Test RMSE: 0.8620
+2026-08-26 00:05:31 | INFO    | experiments | Đã lưu kết quả thực nghiệm 1 vào: reports\tables\basis_complexity_comparison.csv
+2026-08-26 00:05:32 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 1 vào: reports\figures\01_basis_complexity_overfitting_curve.png
+2026-08-26 00:05:32 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+
+2026-08-26 00:05:32 | INFO    | experiments | ================================================================================
+2026-08-26 00:05:32 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 2: REGULARIZATION PATHS (RIDGE vs LASSO vs ELASTIC NET)
+2026-08-26 00:05:32 | INFO    | experiments | ================================================================================
+2026-08-26 00:05:32 | INFO    | experiments | Huấn luyện Paths trên không gian Level 1 (N=31715, M=126)
+2026-08-26 00:05:32 | INFO    | experiments | Đang tính Ridge Regularization Path...
+2026-08-26 00:05:32 | INFO    | experiments | Đang tính LASSO Regularization Path...
+2026-08-26 00:05:35 | INFO    | experiments | Đang tính Elastic Net Regularization Path (l1_ratio=0.5)...
+2026-08-26 00:05:38 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 2 vào: reports\figures\02_regularization_paths_ridge_lasso.png
+2026-08-26 00:05:38 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+
+2026-08-26 00:05:38 | INFO    | experiments | ================================================================================
+2026-08-26 00:05:38 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 3: MODEL SELECTION & FAIR BENCHMARK (5-FOLD TIME-SERIES CV)
+2026-08-26 00:05:38 | INFO    | experiments | ================================================================================
+2026-08-26 00:05:45 | INFO    | experiments | 
+--- BẮT ĐẦU 5-FOLD TIME-SERIES CV TÌM SIÊU THAM SỐ TỐI ƯU ---
+2026-08-26 00:05:45 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 0 (M = 55)...
+2026-08-26 00:05:45 | INFO    | experiments |    [Level 0 Ridge] Best alpha: 0.0161 | CV R2: 0.0901 | Time: 0.255s
+2026-08-26 00:05:48 | INFO    | experiments |    [Level 0 LASSO] Best alpha: 0.001468 | CV R2: 0.0928 | Sparsity: 14.5% | Time: 2.985s
+2026-08-26 00:05:48 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 1 (M = 126)...
+2026-08-26 00:05:48 | INFO    | experiments |    [Level 1 Ridge] Best alpha: 0.0418 | CV R2: 0.0824 | Time: 0.617s
+2026-08-26 00:05:53 | INFO    | experiments |    [Level 1 LASSO] Best alpha: 0.006813 | CV R2: 0.0890 | Sparsity: 44.8% | Time: 4.287s
+2026-08-26 00:05:53 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 2 (M = 350)...
+2026-08-26 00:05:55 | INFO    | experiments |    [Level 2 Ridge] Best alpha: 0.1743 | CV R2: 0.0951 | Time: 1.863s
+2026-08-26 00:06:02 | INFO    | experiments |    [Level 2 LASSO] Best alpha: 0.010000 | CV R2: 0.1007 | Sparsity: 71.8% | Time: 7.494s
+2026-08-26 00:06:02 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 3 (M = 1553)...
+2026-08-26 00:06:15 | INFO    | experiments |    [Level 3 Ridge] Best alpha: 1.1721 | CV R2: 0.0944 | Time: 12.526s
+2026-08-26 00:06:42 | INFO    | experiments |    [Level 3 LASSO] Best alpha: 0.010000 | CV R2: 0.0962 | Sparsity: 51.8% | Time: 27.321s
+2026-08-26 00:06:42 | INFO    | experiments | Đã lưu kết quả Cross-Validation vào: reports/tables/cross_validation_tuning_results.csv
+2026-08-26 00:06:42 | INFO    | experiments | 
+--- MỞ TẬP TEST ĐÁNH GIÁ ĐỐI CHỨNG CÔNG BẰNG ĐA CHIỀU ---
+2026-08-26 00:06:48 | INFO    | experiments | Đã lưu bảng Benchmark đối chứng công bằng vào: reports\tables\fair_benchmark_test_results.csv
+2026-08-26 00:06:49 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 3 vào: reports\figures\03_coefficient_stability_and_sparsity.png
+2026-08-26 00:06:49 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+
+2026-08-26 00:06:49 | INFO    | experiments | ================================================================================
+2026-08-26 00:06:49 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI & ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-26 00:06:49 | INFO    | experiments | ================================================================================
+2026-08-26 00:06:50 | INFO    | experiments | --- Trích xuất danh sách đặc trưng được chọn lọc bởi LASSO ---
+2026-08-26 00:06:50 | INFO    | experiments | Đã lưu danh sách 97 đặc trưng được chọn lọc vào: reports/tables/lasso_selected_features.csv
+2026-08-26 00:06:50 | INFO    | experiments | --- Phân rã Waterfall đóng góp phi tuyến cục bộ ---
+2026-08-26 00:06:50 | INFO    | experiments | Đã lưu biểu đồ Waterfall vào: reports\figures\04_local_nonlinear_waterfall.png
+2026-08-26 00:06:50 | INFO    | experiments | --- Tái chẩn đoán Phần dư Gauss-Markov ---
+2026-08-26 00:06:50 | INFO    | experiments | Đã lưu bảng chẩn đoán phần dư vào: reports/tables/residual_diagnostics_comparison.csv
+2026-08-26 00:06:52 | INFO    | experiments | Đã lưu biểu đồ chẩn đoán phần dư vào: reports\figures\05_residuals_vs_fitted_post_regularization.png
+2026-08-26 00:06:52 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+
+2026-08-26 00:18:55 | INFO    | experiments | ================================================================================
+2026-08-26 00:18:55 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI & ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-26 00:18:55 | INFO    | experiments | ================================================================================
+2026-08-26 00:19:00 | INFO    | experiments | --- Trích xuất danh sách đặc trưng được chọn lọc bởi LASSO ---
+2026-08-26 00:19:00 | INFO    | experiments | Đã lưu danh sách 97 đặc trưng được chọn lọc vào: reports/tables/lasso_selected_features.csv
+2026-08-26 00:19:00 | INFO    | experiments | --- Phân rã Waterfall đóng góp phi tuyến cục bộ ---
+2026-08-26 00:19:02 | INFO    | experiments | Đã lưu biểu đồ Waterfall vào: reports\figures\04_local_nonlinear_waterfall.png
+2026-08-26 00:19:02 | INFO    | experiments | --- Tái chẩn đoán Phần dư Gauss-Markov ---
+2026-08-26 00:19:02 | INFO    | experiments | Đã lưu bảng chẩn đoán phần dư vào: reports/tables/residual_diagnostics_comparison.csv
+2026-08-26 00:19:03 | INFO    | experiments | Đã lưu biểu đồ chẩn đoán phần dư vào: reports\figures\05_residuals_vs_fitted_post_regularization.png
+2026-08-26 00:19:03 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+
+2026-08-26 00:21:39 | INFO    | experiments | ================================================================================
+2026-08-26 00:21:39 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI & ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-26 00:21:39 | INFO    | experiments | ================================================================================
+2026-08-26 00:21:40 | INFO    | experiments | --- Trích xuất danh sách đặc trưng được chọn lọc bởi LASSO ---
+2026-08-26 00:21:40 | INFO    | experiments | Đã lưu danh sách 97 đặc trưng được chọn lọc vào: reports/tables/lasso_selected_features.csv
+2026-08-26 00:21:40 | INFO    | experiments | --- Phân rã Waterfall đóng góp phi tuyến cục bộ ---
+2026-08-26 00:21:41 | INFO    | experiments | Đã lưu biểu đồ Waterfall vào: reports\figures\04_local_nonlinear_waterfall.png
+2026-08-26 00:21:41 | INFO    | experiments | --- Tái chẩn đoán Phần dư Gauss-Markov ---
+2026-08-26 00:21:41 | INFO    | experiments | Đã lưu bảng chẩn đoán phần dư vào: reports/tables/residual_diagnostics_comparison.csv
+2026-08-26 00:21:42 | INFO    | experiments | Đã lưu biểu đồ chẩn đoán phần dư vào: reports\figures\05_residuals_vs_fitted_post_regularization.png
+2026-08-26 00:21:42 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+
+2026-08-26 00:22:52 | INFO    | experiments | ================================================================================
+2026-08-26 00:22:52 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI & ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-26 00:22:52 | INFO    | experiments | ================================================================================
+2026-08-26 00:22:53 | INFO    | experiments | --- Trích xuất danh sách đặc trưng được chọn lọc bởi LASSO ---
+2026-08-26 00:22:53 | INFO    | experiments | Đã lưu danh sách 97 đặc trưng được chọn lọc vào: reports/tables/lasso_selected_features.csv
+2026-08-26 00:22:53 | INFO    | experiments | --- Phân rã Waterfall đóng góp phi tuyến cục bộ ---
+2026-08-26 00:22:53 | INFO    | experiments | Đã lưu biểu đồ Waterfall vào: reports\figures\04_local_nonlinear_waterfall.png
+2026-08-26 00:22:53 | INFO    | experiments | --- Tái chẩn đoán Phần dư Gauss-Markov ---
+2026-08-26 00:22:53 | INFO    | experiments | Đã lưu bảng chẩn đoán phần dư vào: reports/tables/residual_diagnostics_comparison.csv
+2026-08-26 00:22:55 | INFO    | experiments | Đã lưu biểu đồ chẩn đoán phần dư vào: reports\figures\05_residuals_vs_fitted_post_regularization.png
+2026-08-26 00:22:55 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+
+2026-08-26 00:26:17 | INFO    | experiments | ================================================================================
+2026-08-26 00:26:17 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI & ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-26 00:26:17 | INFO    | experiments | ================================================================================
+2026-08-26 00:26:18 | INFO    | experiments | --- Trích xuất danh sách đặc trưng được chọn lọc bởi LASSO ---
+2026-08-26 00:26:18 | INFO    | experiments | Đã lưu danh sách 97 đặc trưng được chọn lọc vào: reports/tables/lasso_selected_features.csv
+2026-08-26 00:26:18 | INFO    | experiments | --- Phân rã Waterfall đóng góp phi tuyến cục bộ ---
+2026-08-26 00:26:19 | INFO    | experiments | Đã lưu biểu đồ Waterfall vào: reports\figures\04_local_nonlinear_waterfall.png
+2026-08-26 00:26:19 | INFO    | experiments | --- Tái chẩn đoán Phần dư Gauss-Markov ---
+2026-08-26 00:26:19 | INFO    | experiments | Đã lưu bảng chẩn đoán phần dư vào: reports/tables/residual_diagnostics_comparison.csv
+2026-08-26 00:26:20 | INFO    | experiments | Đã lưu biểu đồ chẩn đoán phần dư vào: reports\figures\05_residuals_vs_fitted_post_regularization.png
+2026-08-26 00:26:20 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+
+2026-08-26 00:30:04 | INFO    | experiments | ================================================================================
+2026-08-26 00:30:04 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 3: MODEL SELECTION & FAIR BENCHMARK (5-FOLD TIME-SERIES CV)
+2026-08-26 00:30:04 | INFO    | experiments | ================================================================================
+2026-08-26 00:30:07 | INFO    | experiments | 
+--- BẮT ĐẦU 5-FOLD TIME-SERIES CV TÌM SIÊU THAM SỐ TỐI ƯU ---
+2026-08-26 00:30:07 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 0 (M = 55)...
+2026-08-26 00:30:07 | INFO    | experiments |    [Level 0 Ridge] Best alpha: 0.0161 | CV R2: 0.0901 | Time: 0.232s
+2026-08-26 00:30:10 | INFO    | experiments |    [Level 0 LASSO] Best alpha: 0.001468 | CV R2: 0.0928 | Sparsity: 14.5% | Time: 2.889s
+2026-08-26 00:30:10 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 1 (M = 126)...
+2026-08-26 00:30:10 | INFO    | experiments |    [Level 1 Ridge] Best alpha: 0.0418 | CV R2: 0.0824 | Time: 0.466s
+2026-08-26 00:30:15 | INFO    | experiments |    [Level 1 LASSO] Best alpha: 0.006813 | CV R2: 0.0890 | Sparsity: 44.8% | Time: 4.284s
+2026-08-26 00:30:15 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 2 (M = 350)...
+2026-08-26 00:30:16 | INFO    | experiments |    [Level 2 Ridge] Best alpha: 0.1743 | CV R2: 0.0951 | Time: 1.742s
+2026-08-26 00:30:23 | INFO    | experiments |    [Level 2 LASSO] Best alpha: 0.010000 | CV R2: 0.1016 | Sparsity: 70.1% | Time: 6.721s
+2026-08-26 00:30:23 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 3 (M = 1553)...
+2026-08-26 00:30:35 | INFO    | experiments |    [Level 3 Ridge] Best alpha: 1.1721 | CV R2: 0.0944 | Time: 11.856s
+2026-08-26 00:31:02 | INFO    | experiments |    [Level 3 LASSO] Best alpha: 0.010000 | CV R2: 0.0962 | Sparsity: 51.9% | Time: 27.127s
+2026-08-26 00:31:02 | INFO    | experiments | Đã lưu kết quả Cross-Validation vào: reports/tables/cross_validation_tuning_results.csv
+2026-08-26 00:31:02 | INFO    | experiments | 
+--- MỞ TẬP TEST ĐÁNH GIÁ ĐỐI CHỨNG CÔNG BẰNG ĐA CHIỀU ---
+2026-08-26 00:31:08 | INFO    | experiments | Đã lưu bảng Benchmark đối chứng công bằng vào: reports\tables\fair_benchmark_test_results.csv
+2026-08-26 00:31:09 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 3 vào: reports\figures\03_coefficient_stability_and_sparsity.png
+2026-08-26 00:31:09 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+
+2026-08-27 10:28:39 | INFO    | experiments | ================================================================================
+2026-08-27 10:28:39 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 1: BASIS COMPLEXITY & OVERFITTING TRÊN OLS
+2026-08-27 10:28:39 | INFO    | experiments | ================================================================================
+2026-08-27 10:28:40 | INFO    | experiments | Kích thước tập Train: (31715, 55), Tập Test: (7929, 55)
+2026-08-27 10:28:40 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 0 (Linear Baseline) ---
+2026-08-27 10:28:40 | INFO    | experiments | Số chiều đặc trưng M: 55
+2026-08-27 10:28:40 | INFO    | experiments | [Level 0 (Linear Baseline)] Train R2: 0.1250, Test R2: 0.1179 | Train RMSE: 0.8745, Test RMSE: 0.8481
+2026-08-27 10:28:40 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 1 (Domain Interactions) ---
+2026-08-27 10:28:40 | INFO    | experiments | Số chiều đặc trưng M: 126
+2026-08-27 10:28:40 | INFO    | experiments | [Level 1 (Domain Interactions)] Train R2: 0.1333, Test R2: 0.1239 | Train RMSE: 0.8703, Test RMSE: 0.8452
+2026-08-27 10:28:40 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 2 (Filtered Quadratic) ---
+2026-08-27 10:28:40 | INFO    | experiments | Số chiều đặc trưng M: 350
+2026-08-27 10:28:40 | INFO    | experiments | [Level 2 (Filtered Quadratic)] Train R2: 0.1661, Test R2: 0.1309 | Train RMSE: 0.8537, Test RMSE: 0.8418
+2026-08-27 10:28:40 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 3 (Full Poly Pruned) ---
+2026-08-27 10:28:41 | INFO    | experiments | Số chiều đặc trưng M: 1553
+2026-08-27 10:28:44 | INFO    | experiments | [Level 3 (Full Poly Pruned)] Train R2: 0.2189, Test R2: 0.0887 | Train RMSE: 0.8262, Test RMSE: 0.8620
+2026-08-27 10:28:44 | INFO    | experiments | Đã lưu kết quả thực nghiệm 1 vào: reports\tables\basis_complexity_comparison.csv
+2026-08-27 10:28:46 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 1 vào: reports\figures\01_basis_complexity_overfitting_curve.png
+2026-08-27 10:28:46 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+
+2026-08-27 10:28:46 | INFO    | experiments | ================================================================================
+2026-08-27 10:28:46 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 2: REGULARIZATION PATHS (RIDGE vs LASSO vs ELASTIC NET)
+2026-08-27 10:28:46 | INFO    | experiments | ================================================================================
+2026-08-27 10:28:46 | INFO    | experiments | Huấn luyện Paths trên không gian Level 1 (N=31715, M=126)
+2026-08-27 10:28:46 | INFO    | experiments | Đang tính Ridge Regularization Path...
+2026-08-27 10:28:46 | INFO    | experiments | Đang tính LASSO Regularization Path...
+2026-08-27 10:28:49 | INFO    | experiments | Đang tính Elastic Net Regularization Path (l1_ratio=0.5)...
+2026-08-27 10:28:52 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 2 vào: reports\figures\02_regularization_paths_ridge_lasso.png
+2026-08-27 10:28:52 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+
+2026-08-27 10:28:52 | INFO    | experiments | ================================================================================
+2026-08-27 10:28:52 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 3: MODEL SELECTION & FAIR BENCHMARK (5-FOLD TIME-SERIES CV)
+2026-08-27 10:28:52 | INFO    | experiments | ================================================================================
+2026-08-27 10:28:59 | INFO    | experiments | 
+--- BẮT ĐẦU 5-FOLD TIME-SERIES CV TÌM SIÊU THAM SỐ TỐI ƯU ---
+2026-08-27 10:28:59 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 0 (M = 55)...
+2026-08-27 10:28:59 | INFO    | experiments |    [Level 0 Ridge] Best alpha: 0.0161 | CV R2: 0.0901 | Time: 0.276s
+2026-08-27 10:29:07 | INFO    | experiments |    [Level 0 LASSO] Best alpha: 0.001468 | CV R2: 0.0928 | Sparsity: 14.5% | Time: 8.212s
+2026-08-27 10:29:07 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 1 (M = 126)...
+2026-08-27 10:29:08 | INFO    | experiments |    [Level 1 Ridge] Best alpha: 0.0418 | CV R2: 0.0824 | Time: 0.656s
+2026-08-27 10:29:20 | INFO    | experiments |    [Level 1 LASSO] Best alpha: 0.006813 | CV R2: 0.0890 | Sparsity: 44.8% | Time: 12.058s
+2026-08-27 10:29:20 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 2 (M = 350)...
+2026-08-27 10:29:22 | INFO    | experiments |    [Level 2 Ridge] Best alpha: 0.1743 | CV R2: 0.0951 | Time: 2.398s
+2026-08-27 10:29:33 | INFO    | experiments |    [Level 2 LASSO] Best alpha: 0.010000 | CV R2: 0.1007 | Sparsity: 71.8% | Time: 10.517s
+2026-08-27 10:29:33 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 3 (M = 1553)...
+2026-08-27 10:29:53 | INFO    | experiments |    [Level 3 Ridge] Best alpha: 1.1721 | CV R2: 0.0944 | Time: 19.846s
+2026-08-27 10:30:26 | INFO    | experiments |    [Level 3 LASSO] Best alpha: 0.010000 | CV R2: 0.0962 | Sparsity: 51.8% | Time: 33.873s
+2026-08-27 10:30:27 | INFO    | experiments | Đã lưu kết quả Cross-Validation vào: reports/tables/cross_validation_tuning_results.csv
+2026-08-27 10:30:27 | INFO    | experiments | 
+--- MỞ TẬP TEST ĐÁNH GIÁ ĐỐI CHỨNG CÔNG BẰNG ĐA CHIỀU ---
+2026-08-27 10:30:38 | INFO    | experiments | Đã lưu bảng Benchmark đối chứng công bằng vào: reports\tables\fair_benchmark_test_results.csv
+2026-08-27 10:30:39 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 3 vào: reports\figures\03_coefficient_stability_and_sparsity.png
+2026-08-27 10:30:39 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+
+2026-08-27 10:30:39 | INFO    | experiments | ================================================================================
+2026-08-27 10:30:39 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI & ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-27 10:30:39 | INFO    | experiments | ================================================================================
+2026-08-27 10:30:42 | INFO    | experiments | --- Trích xuất danh sách đặc trưng được chọn lọc bởi LASSO ---
+2026-08-27 10:30:42 | INFO    | experiments | Đã lưu danh sách 97 đặc trưng được chọn lọc vào: reports/tables/lasso_selected_features.csv
+2026-08-27 10:30:42 | INFO    | experiments | --- Phân rã Waterfall đóng góp phi tuyến cục bộ ---
+2026-08-27 10:30:43 | INFO    | experiments | Đã lưu biểu đồ Waterfall vào: reports\figures\04_local_nonlinear_waterfall.png
+2026-08-27 10:30:43 | INFO    | experiments | --- Tái chẩn đoán Phần dư Gauss-Markov ---
+2026-08-27 10:30:43 | INFO    | experiments | Đã lưu bảng chẩn đoán phần dư vào: reports/tables/residual_diagnostics_comparison.csv
+2026-08-27 10:30:46 | INFO    | experiments | Đã lưu biểu đồ chẩn đoán phần dư vào: reports\figures\05_residuals_vs_fitted_post_regularization.png
+2026-08-27 10:30:46 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+
+2026-08-27 11:16:52 | INFO    | experiments | ================================================================================
+2026-08-27 11:16:52 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 3: MODEL SELECTION & FAIR BENCHMARK (5-FOLD TIME-SERIES CV)
+2026-08-27 11:16:52 | INFO    | experiments | ================================================================================
+2026-08-27 11:16:55 | INFO    | experiments | 
+--- BẮT ĐẦU 5-FOLD TIME-SERIES CV TÌM SIÊU THAM SỐ TỐI ƯU ---
+2026-08-27 11:16:55 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 0 (M = 55)...
+2026-08-27 11:16:56 | INFO    | experiments |    [Level 0 Ridge] Best alpha: 0.0161 | CV R2: 0.0901 | Time: 0.390s
+2026-08-27 11:17:01 | INFO    | experiments |    [Level 0 LASSO] Best alpha: 0.001468 | CV R2: 0.0928 | Sparsity: 14.5% | Time: 5.897s
+2026-08-27 11:17:01 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 1 (M = 126)...
+2026-08-27 11:17:02 | INFO    | experiments |    [Level 1 Ridge] Best alpha: 0.0418 | CV R2: 0.0824 | Time: 0.871s
+2026-08-27 11:17:15 | INFO    | experiments |    [Level 1 LASSO] Best alpha: 0.006813 | CV R2: 0.0890 | Sparsity: 44.8% | Time: 12.561s
+2026-08-27 11:17:15 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 2 (M = 350)...
+2026-08-27 11:17:17 | INFO    | experiments |    [Level 2 Ridge] Best alpha: 0.1743 | CV R2: 0.0951 | Time: 1.940s
+2026-08-27 11:17:25 | INFO    | experiments |    [Level 2 LASSO] Best alpha: 0.010000 | CV R2: 0.1007 | Sparsity: 71.8% | Time: 8.282s
+2026-08-27 11:17:25 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 3 (M = 1553)...
+2026-08-27 11:17:37 | INFO    | experiments |    [Level 3 Ridge] Best alpha: 1.1721 | CV R2: 0.0944 | Time: 12.364s
+2026-08-27 11:18:05 | INFO    | experiments |    [Level 3 LASSO] Best alpha: 0.010000 | CV R2: 0.0962 | Sparsity: 51.9% | Time: 27.605s
+2026-08-27 11:18:05 | INFO    | experiments | Đã lưu kết quả Cross-Validation vào: reports/tables/cross_validation_tuning_results.csv
+2026-08-27 11:18:05 | INFO    | experiments | 
+--- MỞ TẬP TEST ĐÁNH GIÁ ĐỐI CHỨNG CÔNG BẰNG ĐA CHIỀU ---
+2026-08-27 11:18:12 | INFO    | experiments | Đã lưu bảng Benchmark đối chứng công bằng vào: reports\tables\fair_benchmark_test_results.csv
+2026-08-27 11:18:13 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 3 vào: reports\figures\03_coefficient_stability_and_sparsity.png
+2026-08-27 11:18:13 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+
+2026-08-27 11:18:28 | INFO    | experiments | ================================================================================
+2026-08-27 11:18:28 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI & ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-27 11:18:28 | INFO    | experiments | ================================================================================
+2026-08-27 11:18:29 | INFO    | experiments | --- Trích xuất danh sách đặc trưng được chọn lọc bởi LASSO ---
+2026-08-27 11:18:29 | INFO    | experiments | Đã lưu danh sách 97 đặc trưng được chọn lọc vào: reports/tables/lasso_selected_features.csv
+2026-08-27 11:18:29 | INFO    | experiments | --- Phân rã Waterfall đóng góp phi tuyến cục bộ ---
+2026-08-27 11:18:30 | INFO    | experiments | Đã lưu biểu đồ Waterfall vào: reports\figures\04_local_nonlinear_waterfall.png
+2026-08-27 11:18:30 | INFO    | experiments | --- Tái chẩn đoán Phần dư Gauss-Markov ---
+2026-08-27 11:18:30 | INFO    | experiments | Đã lưu bảng chẩn đoán phần dư vào: reports/tables/residual_diagnostics_comparison.csv
+2026-08-27 11:18:32 | INFO    | experiments | Đã lưu biểu đồ chẩn đoán phần dư vào: reports\figures\05_residuals_vs_fitted_post_regularization.png
+2026-08-27 11:18:32 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+
+2026-08-27 11:19:03 | INFO    | experiments | ================================================================================
+2026-08-27 11:19:03 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 1: BASIS COMPLEXITY & OVERFITTING TRÊN OLS
+2026-08-27 11:19:03 | INFO    | experiments | ================================================================================
+2026-08-27 11:19:03 | INFO    | experiments | Kích thước tập Train: (31715, 55), Tập Test: (7929, 55)
+2026-08-27 11:19:03 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 0 (Linear Baseline) ---
+2026-08-27 11:19:03 | INFO    | experiments | Số chiều đặc trưng M: 55
+2026-08-27 11:19:03 | INFO    | experiments | [Level 0 (Linear Baseline)] Train R2: 0.1250, Test R2: 0.1179 | Train RMSE: 0.8745, Test RMSE: 0.8481
+2026-08-27 11:19:03 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 1 (Domain Interactions) ---
+2026-08-27 11:19:03 | INFO    | experiments | Số chiều đặc trưng M: 126
+2026-08-27 11:19:03 | INFO    | experiments | [Level 1 (Domain Interactions)] Train R2: 0.1333, Test R2: 0.1239 | Train RMSE: 0.8703, Test RMSE: 0.8452
+2026-08-27 11:19:03 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 2 (Filtered Quadratic) ---
+2026-08-27 11:19:04 | INFO    | experiments | Số chiều đặc trưng M: 350
+2026-08-27 11:19:04 | INFO    | experiments | [Level 2 (Filtered Quadratic)] Train R2: 0.1661, Test R2: 0.1309 | Train RMSE: 0.8537, Test RMSE: 0.8418
+2026-08-27 11:19:04 | INFO    | experiments | --- Đang huấn luyện OLS trên Level 3 (Full Poly Pruned) ---
+2026-08-27 11:19:05 | INFO    | experiments | Số chiều đặc trưng M: 1553
+2026-08-27 11:19:07 | INFO    | experiments | [Level 3 (Full Poly Pruned)] Train R2: 0.2189, Test R2: 0.0887 | Train RMSE: 0.8262, Test RMSE: 0.8620
+2026-08-27 11:19:07 | INFO    | experiments | Đã lưu kết quả thực nghiệm 1 vào: reports\tables\basis_complexity_comparison.csv
+2026-08-27 11:19:08 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 1 vào: reports\figures\01_basis_complexity_overfitting_curve.png
+2026-08-27 11:19:08 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+
+2026-08-27 11:19:08 | INFO    | experiments | ================================================================================
+2026-08-27 11:19:08 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 2: REGULARIZATION PATHS (RIDGE vs LASSO vs ELASTIC NET)
+2026-08-27 11:19:08 | INFO    | experiments | ================================================================================
+2026-08-27 11:19:08 | INFO    | experiments | Huấn luyện Paths trên không gian Level 1 (N=31715, M=126)
+2026-08-27 11:19:08 | INFO    | experiments | Đang tính Ridge Regularization Path...
+2026-08-27 11:19:08 | INFO    | experiments | Đang tính LASSO Regularization Path...
+2026-08-27 11:19:11 | INFO    | experiments | Đang tính Elastic Net Regularization Path (l1_ratio=0.5)...
+2026-08-27 11:19:15 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 2 vào: reports\figures\02_regularization_paths_ridge_lasso.png
+2026-08-27 11:19:15 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+
+2026-08-27 11:19:15 | INFO    | experiments | ================================================================================
+2026-08-27 11:19:15 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 3: MODEL SELECTION & FAIR BENCHMARK (5-FOLD TIME-SERIES CV)
+2026-08-27 11:19:15 | INFO    | experiments | ================================================================================
+2026-08-27 11:19:19 | INFO    | experiments | 
+--- BẮT ĐẦU 5-FOLD TIME-SERIES CV TÌM SIÊU THAM SỐ TỐI ƯU ---
+2026-08-27 11:19:19 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 0 (M = 55)...
+2026-08-27 11:19:20 | INFO    | experiments |    [Level 0 Ridge] Best alpha: 0.0161 | CV R2: 0.0901 | Time: 0.304s
+2026-08-27 11:19:28 | INFO    | experiments |    [Level 0 LASSO] Best alpha: 0.001468 | CV R2: 0.0928 | Sparsity: 14.5% | Time: 8.251s
+2026-08-27 11:19:28 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 1 (M = 126)...
+2026-08-27 11:19:29 | INFO    | experiments |    [Level 1 Ridge] Best alpha: 0.0418 | CV R2: 0.0824 | Time: 0.759s
+2026-08-27 11:19:41 | INFO    | experiments |    [Level 1 LASSO] Best alpha: 0.006813 | CV R2: 0.0890 | Sparsity: 44.8% | Time: 12.551s
+2026-08-27 11:19:41 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 2 (M = 350)...
+2026-08-27 11:19:44 | INFO    | experiments |    [Level 2 Ridge] Best alpha: 0.1743 | CV R2: 0.0951 | Time: 2.242s
+2026-08-27 11:19:54 | INFO    | experiments |    [Level 2 LASSO] Best alpha: 0.010000 | CV R2: 0.1007 | Sparsity: 71.8% | Time: 10.493s
+2026-08-27 11:19:54 | INFO    | experiments | 
+>> Đang quét CV trên Không gian Level 3 (M = 1553)...
+2026-08-27 11:20:07 | INFO    | experiments |    [Level 3 Ridge] Best alpha: 1.1721 | CV R2: 0.0944 | Time: 13.104s
+2026-08-27 11:20:35 | INFO    | experiments |    [Level 3 LASSO] Best alpha: 0.010000 | CV R2: 0.0962 | Sparsity: 51.8% | Time: 28.058s
+2026-08-27 11:20:35 | INFO    | experiments | Đã lưu kết quả Cross-Validation vào: reports/tables/cross_validation_tuning_results.csv
+2026-08-27 11:20:35 | INFO    | experiments | 
+--- MỞ TẬP TEST ĐÁNH GIÁ ĐỐI CHỨNG CÔNG BẰNG ĐA CHIỀU ---
+2026-08-27 11:20:42 | INFO    | experiments | Đã lưu bảng Benchmark đối chứng công bằng vào: reports\tables\fair_benchmark_test_results.csv
+2026-08-27 11:20:43 | INFO    | experiments | Đã lưu biểu đồ thực nghiệm 3 vào: reports\figures\03_coefficient_stability_and_sparsity.png
+2026-08-27 11:20:43 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+
+2026-08-27 11:20:43 | INFO    | experiments | ================================================================================
+2026-08-27 11:20:43 | INFO    | experiments | BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI & ADVANCED RESIDUAL DIAGNOSTICS
+2026-08-27 11:20:43 | INFO    | experiments | ================================================================================
+2026-08-27 11:20:44 | INFO    | experiments | --- Trích xuất danh sách đặc trưng được chọn lọc bởi LASSO ---
+2026-08-27 11:20:44 | INFO    | experiments | Đã lưu danh sách 97 đặc trưng được chọn lọc vào: reports/tables/lasso_selected_features.csv
+2026-08-27 11:20:44 | INFO    | experiments | --- Phân rã Waterfall đóng góp phi tuyến cục bộ ---
+2026-08-27 11:20:45 | INFO    | experiments | Đã lưu biểu đồ Waterfall vào: reports\figures\04_local_nonlinear_waterfall.png
+2026-08-27 11:20:45 | INFO    | experiments | --- Tái chẩn đoán Phần dư Gauss-Markov ---
+2026-08-27 11:20:45 | INFO    | experiments | Đã lưu bảng chẩn đoán phần dư vào: reports/tables/residual_diagnostics_comparison.csv
+2026-08-27 11:20:47 | INFO    | experiments | Đã lưu biểu đồ chẩn đoán phần dư vào: reports\figures\05_residuals_vs_fitted_post_regularization.png
+2026-08-27 11:20:47 | INFO    | experiments | HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+

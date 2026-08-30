@@ -1,0 +1,806 @@
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: BẮT ĐẦU THỰC NGHIỆM 1: KHẢO SÁT BIỂU DIỄN DỮ LIỆU & THANG ĐO ĐẶC TRƯNG
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: Dữ liệu gốc sau khi làm sạch: 39644 dòng, 55 đặc trưng.
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: Đã loại bỏ metadata ('url', 'timedelta') và bẫy biến giả ('weekday_is_sunday').
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: Chronological Split: Train = 31715 mẫu, Test = 7929 mẫu.
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: Đã lưu các ma trận đã xử lý chuẩn vào thư mục: E:\ML\BT\01\experiments\..\data\processed
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: --- Khảo sát 1: So sánh phân phối phần dư (Raw Target vs. Log Target) ---
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: Phần dư dữ liệu Raw: Skewness = 34.91, Kurtosis = 1831.69
+[2026-08-25 15:01:45] [INFO] [exp1_data_and_scaling]: Phần dư sau Log-transform: Skewness = 0.99, Kurtosis = 2.60
+[2026-08-25 15:01:47] [INFO] [exp1_data_and_scaling]: Đã lưu biểu đồ phần dư vào: E:\ML\BT\01\experiments\..\reports\figures\01_residuals_distribution_raw_vs_log.png
+[2026-08-25 15:01:47] [INFO] [exp1_data_and_scaling]: --- Khảo sát 2: Số điều kiện kappa của ma trận Hessian theo thang đo ---
+[2026-08-25 15:01:47] [INFO] [exp1_data_and_scaling]: Bảng số điều kiện:
+                    Thang_Do  So_Dieu_Kien_Kappa
+0      Không chuẩn hóa (Raw)        3.996734e+16
+1     Min-Max Scaling [0, 1]        6.381560e+09
+2  Standardization (Z-score)        1.120606e+05
+[2026-08-25 15:01:47] [INFO] [exp1_data_and_scaling]: Đã lưu bảng số điều kiện vào: E:\ML\BT\01\experiments\..\reports\tables\scaling_condition_numbers.csv
+[2026-08-25 15:01:47] [INFO] [exp1_data_and_scaling]: HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+[2026-08-25 15:01:47] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 15:01:47] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ
+[2026-08-25 15:01:47] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 15:01:47] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526
+[2026-08-25 15:01:47] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn lý thuyết: eta_max = 2/L = 0.2311
+[2026-08-25 15:01:47] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw, không chuẩn hóa): L_raw = 1.3089e+12
+[2026-08-25 15:01:47] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn trên Raw: eta_max_raw = 2/L_raw = 1.5280e-12
+[2026-08-25 15:01:47] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Ảnh hưởng của Tốc độ học (Learning Rate) trên Z-score ---
+[2026-08-25 15:01:47] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.001$ (Quá chậm): Epochs = 300, Loss cuối = 21.272960
+[2026-08-25 15:01:48] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.01$ (Bảo thủ): Epochs = 300, Loss cuối = 0.774423
+[2026-08-25 15:01:48] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.05$ (Cân bằng): Epochs = 300, Loss cuối = 0.765698
+[2026-08-25 15:01:48] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz): Epochs = 300, Loss cuối = 0.764839
+[2026-08-25 15:01:49] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Epochs = 300, Loss cuối = 6.947808
+[2026-08-25 15:01:49] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh Batch GD, Mini-batch GD và SGD ---
+[2026-08-25 15:01:49] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.2837s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 15:01:52] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 2.5407s, Test RMSE = 0.8477, R2 = 0.1187
+[2026-08-25 15:01:55] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 2.9193s, Test RMSE = 0.8477, R2 = 0.1188
+[2026-08-25 15:04:14] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 139.1654s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 15:04:14] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: Chứng minh GD thất bại trên dữ liệu Raw (kappa >> 10^8) ---
+[2026-08-25 15:04:15] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=7.6e-13): Loss đầu = 57.0981, Loss cuối = 6.0428 (hầu như không giảm)
+[2026-08-25 15:04:16] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=1e-05): Loss đầu = 57.0981, Loss cuối = 6.1098e+21 (PHÂN KỲ)
+[2026-08-25 15:04:16] [INFO] [exp2_optimization_dynamics]: GD Z-score (lr=0.2): Loss đầu = 57.0981, Loss cuối = 0.764839 (HỘI TỤ)
+[2026-08-25 15:04:19] [INFO] [exp2_optimization_dynamics]: Đã lưu đồ thị động lực học tối ưu vào: E:\ML\BT\01\experiments\..\reports\figures\02_loss_curves_scaling_and_lr.png
+[2026-08-25 15:04:19] [INFO] [exp2_optimization_dynamics]: Đã lưu bảng so sánh thuật toán tối ưu vào: E:\ML\BT\01\experiments\..\reports\tables\optimization_algorithms_comparison.csv
+[2026-08-25 15:04:19] [INFO] [exp2_optimization_dynamics]: Tỉ số hội tụ lý thuyết (kappa-1)/(kappa+1) = 0.999982 với kappa = 112060.60
+[2026-08-25 15:04:19] [INFO] [exp2_optimization_dynamics]: HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+[2026-08-25 15:04:19] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:04:19] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG & ĐÁNH GIÁ TIN CẬY (FAIR BENCHMARK)
+[2026-08-25 15:04:19] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:04:19] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 15:04:19] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 15:04:19] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 15:04:25] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:04:25] [INFO] [exp3_closed_form_benchmark]: 2. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:04:25] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:04:25] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:04:25] [INFO] [exp3_closed_form_benchmark]: 5. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:04:25] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG GIỮA CÁC PHƯƠNG PHÁP ---
+[2026-08-25 15:04:25] [INFO] [exp3_closed_form_benchmark]: 
+                                Model  ... Test_MAE_Raw_Shares
+0   1. Custom GD (Optimal Heavy Ball)  ...             2142.26
+1    2. Closed-Form (Normal Equation)  ...             2142.26
+2   3. Closed-Form (QR Decomposition)  ...             2142.26
+3  4. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+4    5. Scikit-Learn LinearRegression  ...             2142.26
+
+[5 rows x 5 columns]
+[2026-08-25 15:04:25] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 15:04:25] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 15:04:25] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 15:04:25] [INFO] [exp4_xai_and_diagnostics]: BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI (XAI) & CHẨN ĐOÁN PHẦN DƯ GAUSS-MARKOV
+[2026-08-25 15:04:25] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 15:04:25] [INFO] [exp4_xai_and_diagnostics]: --- 1. Tính toán Thống kê suy diễn (SE, t-statistic, p-value) ---
+[2026-08-25 15:04:25] [INFO] [exp4_xai_and_diagnostics]: Tổng số thuộc tính có ý nghĩa thống kê (p < 0.05): 35/56 đặc trưng.
+[2026-08-25 15:04:25] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng kiểm định p-values vào: E:\ML\BT\01\experiments\..\reports\tables\statistical_inference_p_values.csv
+[2026-08-25 15:04:25] [INFO] [exp4_xai_and_diagnostics]: --- 2. Tính toán Đa cộng tuyến (VIF) ---
+[2026-08-25 15:04:31] [INFO] [exp4_xai_and_diagnostics]: Top 5 biến có VIF cao nhất:
+                      Feature           VIF Multicollinearity_Risk
+0             n_unique_tokens  16317.277887        High (VIF > 10)
+1    n_non_stop_unique_tokens  10175.812111        High (VIF > 10)
+2            n_non_stop_words   4038.585666        High (VIF > 10)
+3  self_reference_avg_sharess     20.307076        High (VIF > 10)
+4         rate_negative_words     18.290120        High (VIF > 10)
+[2026-08-25 15:04:31] [INFO] [exp4_xai_and_diagnostics]: Số biến có VIF > 10 (đa cộng tuyến đáng kể): 9/55
+[2026-08-25 15:04:31] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng VIF vào: E:\ML\BT\01\experiments\..\reports\tables\vif_multicollinearity.csv
+[2026-08-25 15:04:31] [INFO] [exp4_xai_and_diagnostics]: ⚠️  LƯU Ý ĐA CỘNG TUYẾN: Các biến có VIF > 10 cho thấy hệ số hồi quy (beta) KHÔNG ỔN ĐỊNH — giá trị và chiều hướng có thể thay đổi đáng kể khi thêm/bớt biến. Diễn giải nhân quả dựa trên beta của các biến VIF cao là KHÔNG TIN CẬY.
+[2026-08-25 15:04:31] [INFO] [exp4_xai_and_diagnostics]: --- 3. Phân tích Tầm quan trọng Đặc trưng Toàn cục (Global XAI) ---
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Global Feature Importance vào: E:\ML\BT\01\experiments\..\reports\figures\03_global_feature_importance_bar.png
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: --- 4. Phân tích Đóng góp Cục bộ (Local XAI Attribution) ---
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: Bài báo Viral (#2761): z_pred = 12.74, baseline = 7.50, delta = +5.24
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: Bài báo Flop (#6357): z_pred = 6.66, baseline = 7.50, delta = -0.84
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Local Attribution vào: E:\ML\BT\01\experiments\..\reports\figures\04_local_waterfall_attribution.png
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: --- 5. Chẩn đoán Phần dư Gauss-Markov (Residual vs. Fitted) ---
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: Kỳ vọng phần dư E[r]: 2.584525e-15 (Thỏa mãn E[r] ~ 0)
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: Độ lệch chuẩn phần dư: 0.874489
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: Kiểm định Jarque-Bera: JB = 14074.36, p-value = 0.0000e+00
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Jarque-Bera bác bỏ H0 (p < 0.05): Phần dư KHÔNG tuân theo phân phối chuẩn hoàn hảo.
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]:    → Điều này phổ biến với dữ liệu lớn (N>30000). Mô hình tuyến tính vẫn có thể hữu ích dù phần dư không hoàn toàn Gaussian.
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: Độ lệch lớn nhất của đường xu hướng phần dư so với 0: 3.5979
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Phát hiện CẤU TRÚC PHI TUYẾN đáng kể trong phần dư — đường xu hướng cong xuống ở vùng fitted values cao.
+[2026-08-25 15:04:32] [INFO] [exp4_xai_and_diagnostics]:    → Gợi ý: Mô hình tuyến tính chưa nắm bắt hết mối quan hệ phi tuyến. Basis expansion (Bài 2) có thể cải thiện.
+[2026-08-25 15:04:33] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Residual vs Fitted vào: E:\ML\BT\01\experiments\..\reports\figures\05_residual_vs_fitted_homoscedasticity.png
+[2026-08-25 15:04:33] [INFO] [exp4_xai_and_diagnostics]: HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+[2026-08-25 15:40:50] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 15:40:50] [INFO] [exp1_data_and_scaling]: BẮT ĐẦU THỰC NGHIỆM 1: KHẢO SÁT BIỂU DIỄN DỮ LIỆU & THANG ĐO ĐẶC TRƯNG
+[2026-08-25 15:40:50] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 15:40:51] [INFO] [exp1_data_and_scaling]: Dữ liệu gốc sau khi làm sạch: 39644 dòng, 55 đặc trưng.
+[2026-08-25 15:40:51] [INFO] [exp1_data_and_scaling]: Đã loại bỏ metadata ('url', 'timedelta') và bẫy biến giả ('weekday_is_sunday').
+[2026-08-25 15:40:51] [INFO] [exp1_data_and_scaling]: Chronological Split: Train = 31715 mẫu, Test = 7929 mẫu.
+[2026-08-25 15:40:51] [INFO] [exp1_data_and_scaling]: Đã lưu các ma trận đã xử lý chuẩn vào thư mục: E:\ML\BT\01\experiments\..\data\processed
+[2026-08-25 15:40:51] [INFO] [exp1_data_and_scaling]: --- Khảo sát 1: So sánh phân phối phần dư (Raw Target vs. Log Target) ---
+[2026-08-25 15:40:51] [INFO] [exp1_data_and_scaling]: Phần dư dữ liệu Raw: Skewness = 34.91, Kurtosis = 1831.69
+[2026-08-25 15:40:51] [INFO] [exp1_data_and_scaling]: Phần dư sau Log-transform: Skewness = 0.99, Kurtosis = 2.60
+[2026-08-25 15:40:52] [INFO] [exp1_data_and_scaling]: Đã lưu biểu đồ phần dư vào: E:\ML\BT\01\experiments\..\reports\figures\01_residuals_distribution_raw_vs_log.png
+[2026-08-25 15:40:52] [INFO] [exp1_data_and_scaling]: --- Khảo sát 2: Số điều kiện kappa của ma trận Hessian theo thang đo ---
+[2026-08-25 15:40:52] [INFO] [exp1_data_and_scaling]: Bảng số điều kiện:
+                    Thang_Do  So_Dieu_Kien_Kappa
+0      Không chuẩn hóa (Raw)        3.996734e+16
+1     Min-Max Scaling [0, 1]        6.381560e+09
+2  Standardization (Z-score)        1.120606e+05
+[2026-08-25 15:40:52] [INFO] [exp1_data_and_scaling]: Đã lưu bảng số điều kiện vào: E:\ML\BT\01\experiments\..\reports\tables\scaling_condition_numbers.csv
+[2026-08-25 15:40:52] [INFO] [exp1_data_and_scaling]: HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+[2026-08-25 15:40:52] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 15:40:52] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ
+[2026-08-25 15:40:52] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 15:40:52] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526
+[2026-08-25 15:40:52] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn lý thuyết: eta_max = 2/L = 0.2311
+[2026-08-25 15:40:52] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw, không chuẩn hóa): L_raw = 1.3089e+12
+[2026-08-25 15:40:52] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn trên Raw: eta_max_raw = 2/L_raw = 1.5280e-12
+[2026-08-25 15:40:52] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Ảnh hưởng của Tốc độ học (Learning Rate) trên Z-score ---
+[2026-08-25 15:40:53] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.001$ (Quá chậm): Epochs = 300, Loss cuối = 21.272960
+[2026-08-25 15:40:53] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.01$ (Bảo thủ): Epochs = 300, Loss cuối = 0.774423
+[2026-08-25 15:40:53] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.05$ (Cân bằng): Epochs = 300, Loss cuối = 0.765698
+[2026-08-25 15:40:54] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz): Epochs = 300, Loss cuối = 0.764839
+[2026-08-25 15:40:54] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Epochs = 300, Loss cuối = 6.947808
+[2026-08-25 15:40:54] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh Batch GD, Mini-batch GD và SGD ---
+[2026-08-25 15:40:54] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.2611s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 15:40:56] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 1.2093s, Test RMSE = 0.8477, R2 = 0.1187
+[2026-08-25 15:40:57] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 1.3681s, Test RMSE = 0.8477, R2 = 0.1188
+[2026-08-25 15:41:52] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 54.6164s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 15:41:52] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: Chứng minh GD thất bại trên dữ liệu Raw (kappa >> 10^8) ---
+[2026-08-25 15:41:52] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=7.6e-13): Loss đầu = 57.0981, Loss cuối = 6.0428 (hầu như không giảm)
+[2026-08-25 15:41:53] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=1e-05): Loss đầu = 57.0981, Loss cuối = 6.1098e+21 (PHÂN KỲ)
+[2026-08-25 15:41:53] [INFO] [exp2_optimization_dynamics]: GD Z-score (lr=0.2): Loss đầu = 57.0981, Loss cuối = 0.764839 (HỘI TỤ)
+[2026-08-25 15:41:54] [INFO] [exp2_optimization_dynamics]: Đã lưu đồ thị động lực học tối ưu vào: E:\ML\BT\01\experiments\..\reports\figures\02_loss_curves_scaling_and_lr.png
+[2026-08-25 15:41:54] [INFO] [exp2_optimization_dynamics]: Đã lưu bảng so sánh thuật toán tối ưu vào: E:\ML\BT\01\experiments\..\reports\tables\optimization_algorithms_comparison.csv
+[2026-08-25 15:41:54] [INFO] [exp2_optimization_dynamics]: Tỉ số hội tụ lý thuyết (kappa-1)/(kappa+1) = 0.999982 với kappa = 112060.60
+[2026-08-25 15:41:54] [INFO] [exp2_optimization_dynamics]: HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+[2026-08-25 15:41:54] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:41:54] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG & ĐÁNH GIÁ TIN CẬY (FAIR BENCHMARK)
+[2026-08-25 15:41:54] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:41:54] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 15:41:54] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 15:41:54] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 15:41:58] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:41:58] [INFO] [exp3_closed_form_benchmark]: 2. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:41:58] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:41:58] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:41:58] [INFO] [exp3_closed_form_benchmark]: 5. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:41:58] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG GIỮA CÁC PHƯƠNG PHÁP ---
+[2026-08-25 15:41:58] [INFO] [exp3_closed_form_benchmark]: 
+                                Model  ... Test_MAE_Raw_Shares
+0   1. Custom GD (Optimal Heavy Ball)  ...             2142.26
+1    2. Closed-Form (Normal Equation)  ...             2142.26
+2   3. Closed-Form (QR Decomposition)  ...             2142.26
+3  4. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+4    5. Scikit-Learn LinearRegression  ...             2142.26
+
+[5 rows x 5 columns]
+[2026-08-25 15:41:58] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 15:41:58] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 15:41:58] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 15:41:58] [INFO] [exp4_xai_and_diagnostics]: BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI (XAI) & CHẨN ĐOÁN PHẦN DƯ GAUSS-MARKOV
+[2026-08-25 15:41:58] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 15:41:58] [INFO] [exp4_xai_and_diagnostics]: --- 1. Tính toán Thống kê suy diễn (SE, t-statistic, p-value) ---
+[2026-08-25 15:41:58] [INFO] [exp4_xai_and_diagnostics]: Tổng số thuộc tính có ý nghĩa thống kê (p < 0.05): 35/56 đặc trưng.
+[2026-08-25 15:41:58] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng kiểm định p-values vào: E:\ML\BT\01\experiments\..\reports\tables\statistical_inference_p_values.csv
+[2026-08-25 15:41:58] [INFO] [exp4_xai_and_diagnostics]: --- 2. Tính toán Đa cộng tuyến (VIF) ---
+[2026-08-25 15:42:02] [INFO] [exp4_xai_and_diagnostics]: Top 5 biến có VIF cao nhất:
+                      Feature           VIF Multicollinearity_Risk
+0             n_unique_tokens  16317.277887        High (VIF > 10)
+1    n_non_stop_unique_tokens  10175.812111        High (VIF > 10)
+2            n_non_stop_words   4038.585666        High (VIF > 10)
+3  self_reference_avg_sharess     20.307076        High (VIF > 10)
+4         rate_negative_words     18.290120        High (VIF > 10)
+[2026-08-25 15:42:02] [INFO] [exp4_xai_and_diagnostics]: Số biến có VIF > 10 (đa cộng tuyến đáng kể): 9/55
+[2026-08-25 15:42:02] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng VIF vào: E:\ML\BT\01\experiments\..\reports\tables\vif_multicollinearity.csv
+[2026-08-25 15:42:02] [INFO] [exp4_xai_and_diagnostics]: ⚠️  LƯU Ý ĐA CỘNG TUYẾN: Các biến có VIF > 10 cho thấy hệ số hồi quy (beta) KHÔNG ỔN ĐỊNH — giá trị và chiều hướng có thể thay đổi đáng kể khi thêm/bớt biến. Diễn giải nhân quả dựa trên beta của các biến VIF cao là KHÔNG TIN CẬY.
+[2026-08-25 15:42:02] [INFO] [exp4_xai_and_diagnostics]: --- 3. Phân tích Tầm quan trọng Đặc trưng Toàn cục (Global XAI) ---
+[2026-08-25 15:42:02] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Global Feature Importance vào: E:\ML\BT\01\experiments\..\reports\figures\03_global_feature_importance_bar.png
+[2026-08-25 15:42:02] [INFO] [exp4_xai_and_diagnostics]: --- 4. Phân tích Đóng góp Cục bộ (Local XAI Attribution) ---
+[2026-08-25 15:42:02] [INFO] [exp4_xai_and_diagnostics]: Bài báo Viral (#2761): z_pred = 12.74, baseline = 7.50, delta = +5.24
+[2026-08-25 15:42:02] [INFO] [exp4_xai_and_diagnostics]: Bài báo Flop (#6357): z_pred = 6.66, baseline = 7.50, delta = -0.84
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Local Attribution vào: E:\ML\BT\01\experiments\..\reports\figures\04_local_waterfall_attribution.png
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: --- 5. Chẩn đoán Phần dư Gauss-Markov (Residual vs. Fitted) ---
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: Kỳ vọng phần dư E[r]: 2.584525e-15 (Thỏa mãn E[r] ~ 0)
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: Độ lệch chuẩn phần dư: 0.874489
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: Kiểm định Jarque-Bera: JB = 14074.36, p-value = 0.0000e+00
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Jarque-Bera bác bỏ H0 (p < 0.05): Phần dư KHÔNG tuân theo phân phối chuẩn hoàn hảo.
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]:    → Điều này phổ biến với dữ liệu lớn (N>30000). Mô hình tuyến tính vẫn có thể hữu ích dù phần dư không hoàn toàn Gaussian.
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: Độ lệch lớn nhất của đường xu hướng phần dư so với 0: 3.5979
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Phát hiện CẤU TRÚC PHI TUYẾN đáng kể trong phần dư — đường xu hướng cong xuống ở vùng fitted values cao.
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]:    → Gợi ý: Mô hình tuyến tính chưa nắm bắt hết mối quan hệ phi tuyến. Basis expansion (Bài 2) có thể cải thiện.
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Residual vs Fitted vào: E:\ML\BT\01\experiments\..\reports\figures\05_residual_vs_fitted_homoscedasticity.png
+[2026-08-25 15:42:03] [INFO] [exp4_xai_and_diagnostics]: HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+[2026-08-25 15:46:32] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:46:32] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG & ĐÁNH GIÁ TIN CẬY (FAIR BENCHMARK)
+[2026-08-25 15:46:32] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:46:32] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 15:46:32] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 15:46:32] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 15:46:35] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:46:35] [INFO] [exp3_closed_form_benchmark]: 2. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:46:35] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:46:35] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:46:35] [INFO] [exp3_closed_form_benchmark]: 5. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:46:35] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG GIỮA CÁC PHƯƠNG PHÁP ---
+[2026-08-25 15:46:35] [INFO] [exp3_closed_form_benchmark]: 
+                                Model  ... Test_MAE_Raw_Shares
+0   1. Custom GD (Optimal Heavy Ball)  ...             2142.26
+1    2. Closed-Form (Normal Equation)  ...             2142.26
+2   3. Closed-Form (QR Decomposition)  ...             2142.26
+3  4. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+4    5. Scikit-Learn LinearRegression  ...             2142.26
+
+[5 rows x 5 columns]
+[2026-08-25 15:46:35] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 15:46:35] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 15:47:33] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:47:33] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG & ĐÁNH GIÁ TIN CẬY (FAIR BENCHMARK)
+[2026-08-25 15:47:33] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:47:33] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 15:47:33] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 15:47:33] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 15:47:38] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Vanilla, Momentum = 0) -> Rel Error: 6.63e-02, Test R2: 0.118009, RMSE: 0.848040
+[2026-08-25 15:47:42] [INFO] [exp3_closed_form_benchmark]: 2. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:47:42] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:47:42] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:47:42] [INFO] [exp3_closed_form_benchmark]: 5. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:47:42] [INFO] [exp3_closed_form_benchmark]: 6. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:47:42] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG GIỮA CÁC PHƯƠNG PHÁP ---
+[2026-08-25 15:47:42] [INFO] [exp3_closed_form_benchmark]: 
+                                  Model  ... Test_MAE_Raw_Shares
+0  1. Custom GD (Vanilla, Momentum = 0)  ...             2142.25
+1     2. Custom GD (Optimal Heavy Ball)  ...             2142.26
+2      3. Closed-Form (Normal Equation)  ...             2142.26
+3     4. Closed-Form (QR Decomposition)  ...             2142.26
+4    5. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+5      6. Scikit-Learn LinearRegression  ...             2142.26
+
+[6 rows x 5 columns]
+[2026-08-25 15:47:42] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 15:47:42] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: BẮT ĐẦU THỰC NGHIỆM 1: KHẢO SÁT BIỂU DIỄN DỮ LIỆU & THANG ĐO ĐẶC TRƯNG
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: Dữ liệu gốc sau khi làm sạch: 39644 dòng, 55 đặc trưng.
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: Đã loại bỏ metadata ('url', 'timedelta') và bẫy biến giả ('weekday_is_sunday').
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: Chronological Split: Train = 31715 mẫu, Test = 7929 mẫu.
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: Đã lưu các ma trận đã xử lý chuẩn vào thư mục: E:\ML\BT\01\experiments\..\data\processed
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: --- Khảo sát 1: So sánh phân phối phần dư (Raw Target vs. Log Target) ---
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: Phần dư dữ liệu Raw: Skewness = 34.91, Kurtosis = 1831.69
+[2026-08-25 15:49:19] [INFO] [exp1_data_and_scaling]: Phần dư sau Log-transform: Skewness = 0.99, Kurtosis = 2.60
+[2026-08-25 15:49:20] [INFO] [exp1_data_and_scaling]: Đã lưu biểu đồ phần dư vào: E:\ML\BT\01\experiments\..\reports\figures\01_residuals_distribution_raw_vs_log.png
+[2026-08-25 15:49:20] [INFO] [exp1_data_and_scaling]: --- Khảo sát 2: Số điều kiện kappa của ma trận Hessian theo thang đo ---
+[2026-08-25 15:49:20] [INFO] [exp1_data_and_scaling]: Bảng số điều kiện:
+                    Thang_Do  So_Dieu_Kien_Kappa
+0      Không chuẩn hóa (Raw)        3.996734e+16
+1     Min-Max Scaling [0, 1]        6.381560e+09
+2  Standardization (Z-score)        1.120606e+05
+[2026-08-25 15:49:20] [INFO] [exp1_data_and_scaling]: Đã lưu bảng số điều kiện vào: E:\ML\BT\01\experiments\..\reports\tables\scaling_condition_numbers.csv
+[2026-08-25 15:49:20] [INFO] [exp1_data_and_scaling]: HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+[2026-08-25 15:49:20] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 15:49:20] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ
+[2026-08-25 15:49:20] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 15:49:20] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526
+[2026-08-25 15:49:20] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn lý thuyết: eta_max = 2/L = 0.2311
+[2026-08-25 15:49:20] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw, không chuẩn hóa): L_raw = 1.3089e+12
+[2026-08-25 15:49:20] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn trên Raw: eta_max_raw = 2/L_raw = 1.5280e-12
+[2026-08-25 15:49:20] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Ảnh hưởng của Tốc độ học (Learning Rate) trên Z-score ---
+[2026-08-25 15:49:21] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.001$ (Quá chậm): Epochs = 300, Loss cuối = 21.272960
+[2026-08-25 15:49:21] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.01$ (Bảo thủ): Epochs = 300, Loss cuối = 0.774423
+[2026-08-25 15:49:22] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.05$ (Cân bằng): Epochs = 300, Loss cuối = 0.765698
+[2026-08-25 15:49:22] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz): Epochs = 300, Loss cuối = 0.764839
+[2026-08-25 15:49:22] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Epochs = 300, Loss cuối = 6.947808
+[2026-08-25 15:49:22] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh Batch GD, Mini-batch GD và SGD ---
+[2026-08-25 15:49:23] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.2624s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 15:49:24] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 1.3114s, Test RMSE = 0.8477, R2 = 0.1187
+[2026-08-25 15:49:25] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 1.3813s, Test RMSE = 0.8477, R2 = 0.1188
+[2026-08-25 15:50:20] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 54.6950s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 15:50:20] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: Chứng minh GD thất bại trên dữ liệu Raw (kappa >> 10^8) ---
+[2026-08-25 15:50:21] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=7.6e-13): Loss đầu = 57.0981, Loss cuối = 6.0428 (hầu như không giảm)
+[2026-08-25 15:50:21] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=1e-05): Loss đầu = 57.0981, Loss cuối = 6.1098e+21 (PHÂN KỲ)
+[2026-08-25 15:50:22] [INFO] [exp2_optimization_dynamics]: GD Z-score (lr=0.2): Loss đầu = 57.0981, Loss cuối = 0.764839 (HỘI TỤ)
+[2026-08-25 15:50:23] [INFO] [exp2_optimization_dynamics]: Đã lưu đồ thị động lực học tối ưu vào: E:\ML\BT\01\experiments\..\reports\figures\02_loss_curves_scaling_and_lr.png
+[2026-08-25 15:50:23] [INFO] [exp2_optimization_dynamics]: Đã lưu bảng so sánh thuật toán tối ưu vào: E:\ML\BT\01\experiments\..\reports\tables\optimization_algorithms_comparison.csv
+[2026-08-25 15:50:23] [INFO] [exp2_optimization_dynamics]: Tỉ số hội tụ lý thuyết (kappa-1)/(kappa+1) = 0.999982 với kappa = 112060.60
+[2026-08-25 15:50:23] [INFO] [exp2_optimization_dynamics]: HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+[2026-08-25 15:50:23] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:50:23] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG & ĐÁNH GIÁ TIN CẬY (FAIR BENCHMARK)
+[2026-08-25 15:50:23] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:50:23] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 15:50:23] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 15:50:23] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 15:50:28] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Vanilla, Momentum = 0) -> Rel Error: 6.63e-02, Test R2: 0.118009, RMSE: 0.848040
+[2026-08-25 15:50:32] [INFO] [exp3_closed_form_benchmark]: 2. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:50:32] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:50:32] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:50:32] [INFO] [exp3_closed_form_benchmark]: 5. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:50:32] [INFO] [exp3_closed_form_benchmark]: 6. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107
+[2026-08-25 15:50:32] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG GIỮA CÁC PHƯƠNG PHÁP ---
+[2026-08-25 15:50:32] [INFO] [exp3_closed_form_benchmark]: 
+                                  Model  ... Test_MAE_Raw_Shares
+0  1. Custom GD (Vanilla, Momentum = 0)  ...             2142.25
+1     2. Custom GD (Optimal Heavy Ball)  ...             2142.26
+2      3. Closed-Form (Normal Equation)  ...             2142.26
+3     4. Closed-Form (QR Decomposition)  ...             2142.26
+4    5. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+5      6. Scikit-Learn LinearRegression  ...             2142.26
+
+[6 rows x 5 columns]
+[2026-08-25 15:50:32] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 15:50:32] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 15:50:32] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 15:50:32] [INFO] [exp4_xai_and_diagnostics]: BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI (XAI) & CHẨN ĐOÁN PHẦN DƯ GAUSS-MARKOV
+[2026-08-25 15:50:32] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 15:50:32] [INFO] [exp4_xai_and_diagnostics]: --- 1. Tính toán Thống kê suy diễn (SE, t-statistic, p-value) ---
+[2026-08-25 15:50:32] [INFO] [exp4_xai_and_diagnostics]: Tổng số thuộc tính có ý nghĩa thống kê (p < 0.05): 35/56 đặc trưng.
+[2026-08-25 15:50:32] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng kiểm định p-values vào: E:\ML\BT\01\experiments\..\reports\tables\statistical_inference_p_values.csv
+[2026-08-25 15:50:32] [INFO] [exp4_xai_and_diagnostics]: --- 2. Tính toán Đa cộng tuyến (VIF) ---
+[2026-08-25 15:50:35] [INFO] [exp4_xai_and_diagnostics]: Top 5 biến có VIF cao nhất:
+                      Feature           VIF Multicollinearity_Risk
+0             n_unique_tokens  16317.277887        High (VIF > 10)
+1    n_non_stop_unique_tokens  10175.812111        High (VIF > 10)
+2            n_non_stop_words   4038.585666        High (VIF > 10)
+3  self_reference_avg_sharess     20.307076        High (VIF > 10)
+4         rate_negative_words     18.290120        High (VIF > 10)
+[2026-08-25 15:50:35] [INFO] [exp4_xai_and_diagnostics]: Số biến có VIF > 10 (đa cộng tuyến đáng kể): 9/55
+[2026-08-25 15:50:35] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng VIF vào: E:\ML\BT\01\experiments\..\reports\tables\vif_multicollinearity.csv
+[2026-08-25 15:50:35] [INFO] [exp4_xai_and_diagnostics]: ⚠️  LƯU Ý ĐA CỘNG TUYẾN: Các biến có VIF > 10 cho thấy hệ số hồi quy (beta) KHÔNG ỔN ĐỊNH — giá trị và chiều hướng có thể thay đổi đáng kể khi thêm/bớt biến. Diễn giải nhân quả dựa trên beta của các biến VIF cao là KHÔNG TIN CẬY.
+[2026-08-25 15:50:35] [INFO] [exp4_xai_and_diagnostics]: --- 3. Phân tích Tầm quan trọng Đặc trưng Toàn cục (Global XAI) ---
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Global Feature Importance vào: E:\ML\BT\01\experiments\..\reports\figures\03_global_feature_importance_bar.png
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: --- 4. Phân tích Đóng góp Cục bộ (Local XAI Attribution) ---
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: Bài báo Viral (#2761): z_pred = 12.74, baseline = 7.50, delta = +5.24
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: Bài báo Flop (#6357): z_pred = 6.66, baseline = 7.50, delta = -0.84
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Local Attribution vào: E:\ML\BT\01\experiments\..\reports\figures\04_local_waterfall_attribution.png
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: --- 5. Chẩn đoán Phần dư Gauss-Markov (Residual vs. Fitted) ---
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: Kỳ vọng phần dư E[r]: 2.584525e-15 (Thỏa mãn E[r] ~ 0)
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: Độ lệch chuẩn phần dư: 0.874489
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: Kiểm định Jarque-Bera: JB = 14074.36, p-value = 0.0000e+00
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Jarque-Bera bác bỏ H0 (p < 0.05): Phần dư KHÔNG tuân theo phân phối chuẩn hoàn hảo.
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]:    → Điều này phổ biến với dữ liệu lớn (N>30000). Mô hình tuyến tính vẫn có thể hữu ích dù phần dư không hoàn toàn Gaussian.
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: Độ lệch lớn nhất của đường xu hướng phần dư so với 0: 3.5979
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Phát hiện CẤU TRÚC PHI TUYẾN đáng kể trong phần dư — đường xu hướng cong xuống ở vùng fitted values cao.
+[2026-08-25 15:50:36] [INFO] [exp4_xai_and_diagnostics]:    → Gợi ý: Mô hình tuyến tính chưa nắm bắt hết mối quan hệ phi tuyến. Basis expansion (Bài 2) có thể cải thiện.
+[2026-08-25 15:50:37] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Residual vs Fitted vào: E:\ML\BT\01\experiments\..\reports\figures\05_residual_vs_fitted_homoscedasticity.png
+[2026-08-25 15:50:37] [INFO] [exp4_xai_and_diagnostics]: HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+[2026-08-25 15:59:35] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:59:35] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG, BASELINES & CROSS-VALIDATION
+[2026-08-25 15:59:35] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 15:59:35] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 15:59:35] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 15:59:35] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 15:59:35] [INFO] [exp3_closed_form_benchmark]: --- 1. Thực hiện 5-Fold Cross-Validation trên Tập Huấn Luyện (N_train = 31,715) ---
+[2026-08-25 16:00:00] [INFO] [exp3_closed_form_benchmark]: Đã lưu kết quả 5-Fold CV vào: E:\ML\BT\01\experiments\..\reports\tables\cross_validation_benchmark.csv
+[2026-08-25 16:00:00] [INFO] [exp3_closed_form_benchmark]: --- 2. Đánh giá Độc lập trên Tập Kiểm thử (Test Set N_test = 7,929) ---
+[2026-08-25 16:00:00] [INFO] [exp3_closed_form_benchmark]: 0. Naive Mean Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.015644, RMSE: 0.910028, MAE Raw: 2211.94
+[2026-08-25 16:00:00] [INFO] [exp3_closed_form_benchmark]: 0. Naive Median Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.006261, RMSE: 0.905815, MAE Raw: 2137.21
+[2026-08-25 16:00:05] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Vanilla, Momentum = 0) -> Rel Error: 6.63e-02, Test R2: 0.118009, RMSE: 0.848040, MAE Raw: 2142.25
+[2026-08-25 16:00:08] [INFO] [exp3_closed_form_benchmark]: 2. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:00:08] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:00:08] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:00:08] [INFO] [exp3_closed_form_benchmark]: 5. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:00:08] [INFO] [exp3_closed_form_benchmark]: 6. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:00:08] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG TRÊN TẬP TEST ---
+[2026-08-25 16:00:08] [INFO] [exp3_closed_form_benchmark]: 
+                                  Model  ... Test_MAE_Raw_Shares
+0    0. Naive Mean Predictor (Baseline)  ...             2211.94
+1  0. Naive Median Predictor (Baseline)  ...             2137.21
+2  1. Custom GD (Vanilla, Momentum = 0)  ...             2142.25
+3     2. Custom GD (Optimal Heavy Ball)  ...             2142.26
+4      3. Closed-Form (Normal Equation)  ...             2142.26
+5     4. Closed-Form (QR Decomposition)  ...             2142.26
+6    5. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+7      6. Scikit-Learn LinearRegression  ...             2142.26
+
+[8 rows x 5 columns]
+[2026-08-25 16:00:08] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 16:00:08] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 16:02:15] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 16:02:15] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG, BASELINES & CROSS-VALIDATION
+[2026-08-25 16:02:15] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 16:02:15] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 16:02:15] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 16:02:15] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 16:02:15] [INFO] [exp3_closed_form_benchmark]: --- 1. Thực hiện 5-Fold Cross-Validation trên Tập Huấn Luyện (N_train = 31,715) ---
+[2026-08-25 16:02:57] [INFO] [exp3_closed_form_benchmark]: Đã lưu kết quả 5-Fold CV vào: E:\ML\BT\01\experiments\..\reports\tables\cross_validation_benchmark.csv
+[2026-08-25 16:02:57] [INFO] [exp3_closed_form_benchmark]: --- 2. Đánh giá Độc lập trên Tập Kiểm thử (Test Set N_test = 7,929) ---
+[2026-08-25 16:02:57] [INFO] [exp3_closed_form_benchmark]: 0. Naive Mean Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.015644, RMSE: 0.910028, MAE Raw: 2211.94
+[2026-08-25 16:02:57] [INFO] [exp3_closed_form_benchmark]: 0. Naive Median Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.006261, RMSE: 0.905815, MAE Raw: 2137.21
+[2026-08-25 16:03:02] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Vanilla, Momentum = 0) -> Rel Error: 6.63e-02, Test R2: 0.118009, RMSE: 0.848040, MAE Raw: 2142.25
+[2026-08-25 16:03:05] [INFO] [exp3_closed_form_benchmark]: 2. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:03:05] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:03:05] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:03:05] [INFO] [exp3_closed_form_benchmark]: 5. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:03:05] [INFO] [exp3_closed_form_benchmark]: 6. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:03:05] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG TRÊN TẬP TEST ---
+[2026-08-25 16:03:05] [INFO] [exp3_closed_form_benchmark]: 
+                                  Model  ... Test_MAE_Raw_Shares
+0    0. Naive Mean Predictor (Baseline)  ...             2211.94
+1  0. Naive Median Predictor (Baseline)  ...             2137.21
+2  1. Custom GD (Vanilla, Momentum = 0)  ...             2142.25
+3     2. Custom GD (Optimal Heavy Ball)  ...             2142.26
+4      3. Closed-Form (Normal Equation)  ...             2142.26
+5     4. Closed-Form (QR Decomposition)  ...             2142.26
+6    5. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+7      6. Scikit-Learn LinearRegression  ...             2142.26
+
+[8 rows x 5 columns]
+[2026-08-25 16:03:05] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 16:03:05] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 16:03:39] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 16:03:39] [INFO] [exp1_data_and_scaling]: BẮT ĐẦU THỰC NGHIỆM 1: KHẢO SÁT BIỂU DIỄN DỮ LIỆU & THANG ĐO ĐẶC TRƯNG
+[2026-08-25 16:03:39] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 16:03:40] [INFO] [exp1_data_and_scaling]: Dữ liệu gốc sau khi làm sạch: 39644 dòng, 55 đặc trưng.
+[2026-08-25 16:03:40] [INFO] [exp1_data_and_scaling]: Đã loại bỏ metadata ('url', 'timedelta') và bẫy biến giả ('weekday_is_sunday').
+[2026-08-25 16:03:40] [INFO] [exp1_data_and_scaling]: Chronological Split: Train = 31715 mẫu, Test = 7929 mẫu.
+[2026-08-25 16:03:40] [INFO] [exp1_data_and_scaling]: Đã lưu các ma trận đã xử lý chuẩn vào thư mục: E:\ML\BT\01\experiments\..\data\processed
+[2026-08-25 16:03:40] [INFO] [exp1_data_and_scaling]: --- Khảo sát 1: So sánh phân phối phần dư (Raw Target vs. Log Target) ---
+[2026-08-25 16:03:40] [INFO] [exp1_data_and_scaling]: Phần dư dữ liệu Raw: Skewness = 34.91, Kurtosis = 1831.69
+[2026-08-25 16:03:40] [INFO] [exp1_data_and_scaling]: Phần dư sau Log-transform: Skewness = 0.99, Kurtosis = 2.60
+[2026-08-25 16:03:41] [INFO] [exp1_data_and_scaling]: Đã lưu biểu đồ phần dư vào: E:\ML\BT\01\experiments\..\reports\figures\01_residuals_distribution_raw_vs_log.png
+[2026-08-25 16:03:41] [INFO] [exp1_data_and_scaling]: --- Khảo sát 2: Số điều kiện kappa của ma trận Hessian theo thang đo ---
+[2026-08-25 16:03:41] [INFO] [exp1_data_and_scaling]: Bảng số điều kiện:
+                    Thang_Do  So_Dieu_Kien_Kappa
+0      Không chuẩn hóa (Raw)        3.996734e+16
+1     Min-Max Scaling [0, 1]        6.381560e+09
+2  Standardization (Z-score)        1.120606e+05
+[2026-08-25 16:03:41] [INFO] [exp1_data_and_scaling]: Đã lưu bảng số điều kiện vào: E:\ML\BT\01\experiments\..\reports\tables\scaling_condition_numbers.csv
+[2026-08-25 16:03:41] [INFO] [exp1_data_and_scaling]: HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+[2026-08-25 16:03:41] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 16:03:41] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ
+[2026-08-25 16:03:41] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 16:03:41] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526
+[2026-08-25 16:03:41] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn lý thuyết: eta_max = 2/L = 0.2311
+[2026-08-25 16:03:41] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw, không chuẩn hóa): L_raw = 1.3089e+12
+[2026-08-25 16:03:41] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn trên Raw: eta_max_raw = 2/L_raw = 1.5280e-12
+[2026-08-25 16:03:41] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Ảnh hưởng của Tốc độ học (Learning Rate) trên Z-score ---
+[2026-08-25 16:03:41] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.001$ (Quá chậm): Epochs = 300, Loss cuối = 21.272960
+[2026-08-25 16:03:42] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.01$ (Bảo thủ): Epochs = 300, Loss cuối = 0.774423
+[2026-08-25 16:03:42] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.05$ (Cân bằng): Epochs = 300, Loss cuối = 0.765698
+[2026-08-25 16:03:42] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz): Epochs = 300, Loss cuối = 0.764839
+[2026-08-25 16:03:43] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Epochs = 300, Loss cuối = 6.947808
+[2026-08-25 16:03:43] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh Batch GD, Mini-batch GD và SGD ---
+[2026-08-25 16:03:43] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.1999s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 16:03:44] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 1.0846s, Test RMSE = 0.8477, R2 = 0.1187
+[2026-08-25 16:03:45] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 1.2647s, Test RMSE = 0.8477, R2 = 0.1188
+[2026-08-25 16:05:01] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 76.0968s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 16:05:01] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: Chứng minh GD thất bại trên dữ liệu Raw (kappa >> 10^8) ---
+[2026-08-25 16:05:02] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=7.6e-13): Loss đầu = 57.0981, Loss cuối = 6.0428 (hầu như không giảm)
+[2026-08-25 16:05:02] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=1e-05): Loss đầu = 57.0981, Loss cuối = 6.1098e+21 (PHÂN KỲ)
+[2026-08-25 16:05:03] [INFO] [exp2_optimization_dynamics]: GD Z-score (lr=0.2): Loss đầu = 57.0981, Loss cuối = 0.764839 (HỘI TỤ)
+[2026-08-25 16:05:35] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 16:05:35] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ
+[2026-08-25 16:05:35] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 16:05:35] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526
+[2026-08-25 16:05:35] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn lý thuyết: eta_max = 2/L = 0.2311
+[2026-08-25 16:05:35] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw, không chuẩn hóa): L_raw = 1.3089e+12
+[2026-08-25 16:05:35] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn trên Raw: eta_max_raw = 2/L_raw = 1.5280e-12
+[2026-08-25 16:05:35] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Ảnh hưởng của Tốc độ học (Learning Rate) trên Z-score ---
+[2026-08-25 16:05:35] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.001$ (Quá chậm): Epochs = 300, Loss cuối = 21.272960
+[2026-08-25 16:05:36] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.01$ (Bảo thủ): Epochs = 300, Loss cuối = 0.774423
+[2026-08-25 16:05:36] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.05$ (Cân bằng): Epochs = 300, Loss cuối = 0.765698
+[2026-08-25 16:05:36] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz): Epochs = 300, Loss cuối = 0.764839
+[2026-08-25 16:05:37] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Epochs = 300, Loss cuối = 6.947808
+[2026-08-25 16:05:37] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh Batch GD, Mini-batch GD và SGD ---
+[2026-08-25 16:05:37] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.2676s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 16:05:38] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 1.2071s, Test RMSE = 0.8477, R2 = 0.1187
+[2026-08-25 16:05:40] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 1.4530s, Test RMSE = 0.8477, R2 = 0.1188
+[2026-08-25 16:06:38] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 58.1902s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 16:06:38] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: Chứng minh GD thất bại trên dữ liệu Raw (kappa >> 10^8) ---
+[2026-08-25 16:06:38] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=7.6e-13): Loss đầu = 57.0981, Loss cuối = 6.0428 (hầu như không giảm)
+[2026-08-25 16:06:39] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=1e-05): Loss đầu = 57.0981, Loss cuối = 6.1098e+21 (PHÂN KỲ)
+[2026-08-25 16:06:39] [INFO] [exp2_optimization_dynamics]: GD Z-score (lr=0.2): Loss đầu = 57.0981, Loss cuối = 0.764839 (HỘI TỤ)
+[2026-08-25 16:06:41] [INFO] [exp2_optimization_dynamics]: Đã lưu đồ thị động lực học tối ưu vào: E:\ML\BT\01\experiments\..\reports\figures\02_loss_curves_scaling_and_lr.png
+[2026-08-25 16:06:41] [INFO] [exp2_optimization_dynamics]: Đã lưu bảng so sánh thuật toán tối ưu vào: E:\ML\BT\01\experiments\..\reports\tables\optimization_algorithms_comparison.csv
+[2026-08-25 16:06:41] [INFO] [exp2_optimization_dynamics]: Tỉ số hội tụ lý thuyết Vanilla GD: 0.999982, Heavy Ball: 0.994043 với kappa = 112060.60
+[2026-08-25 16:06:41] [INFO] [exp2_optimization_dynamics]: HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: BẮT ĐẦU THỰC NGHIỆM 1: KHẢO SÁT BIỂU DIỄN DỮ LIỆU & THANG ĐO ĐẶC TRƯNG
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: Dữ liệu gốc sau khi làm sạch: 39644 dòng, 55 đặc trưng.
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: Đã loại bỏ metadata ('url', 'timedelta') và bẫy biến giả ('weekday_is_sunday').
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: Chronological Split: Train = 31715 mẫu, Test = 7929 mẫu.
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: Đã lưu các ma trận đã xử lý chuẩn vào thư mục: E:\ML\BT\01\experiments\..\data\processed
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: --- Khảo sát 1: So sánh phân phối phần dư (Raw Target vs. Log Target) ---
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: Phần dư dữ liệu Raw: Skewness = 34.91, Kurtosis = 1831.69
+[2026-08-25 16:08:37] [INFO] [exp1_data_and_scaling]: Phần dư sau Log-transform: Skewness = 0.99, Kurtosis = 2.60
+[2026-08-25 16:08:38] [INFO] [exp1_data_and_scaling]: Đã lưu biểu đồ phần dư vào: E:\ML\BT\01\experiments\..\reports\figures\01_residuals_distribution_raw_vs_log.png
+[2026-08-25 16:08:38] [INFO] [exp1_data_and_scaling]: --- Khảo sát 2: Số điều kiện kappa của ma trận Hessian theo thang đo ---
+[2026-08-25 16:08:38] [INFO] [exp1_data_and_scaling]: Bảng số điều kiện:
+                    Thang_Do  So_Dieu_Kien_Kappa
+0      Không chuẩn hóa (Raw)        3.996734e+16
+1     Min-Max Scaling [0, 1]        6.381560e+09
+2  Standardization (Z-score)        1.120606e+05
+[2026-08-25 16:08:38] [INFO] [exp1_data_and_scaling]: Đã lưu bảng số điều kiện vào: E:\ML\BT\01\experiments\..\reports\tables\scaling_condition_numbers.csv
+[2026-08-25 16:08:38] [INFO] [exp1_data_and_scaling]: HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+[2026-08-25 16:08:38] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 16:08:38] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ
+[2026-08-25 16:08:38] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 16:08:38] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526
+[2026-08-25 16:08:38] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn lý thuyết: eta_max = 2/L = 0.2311
+[2026-08-25 16:08:38] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw, không chuẩn hóa): L_raw = 1.3089e+12
+[2026-08-25 16:08:38] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn trên Raw: eta_max_raw = 2/L_raw = 1.5280e-12
+[2026-08-25 16:08:38] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Ảnh hưởng của Tốc độ học (Learning Rate) trên Z-score ---
+[2026-08-25 16:08:39] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.001$ (Quá chậm): Epochs = 300, Loss cuối = 21.272960
+[2026-08-25 16:08:39] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.01$ (Bảo thủ): Epochs = 300, Loss cuối = 0.774423
+[2026-08-25 16:08:39] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.05$ (Cân bằng): Epochs = 300, Loss cuối = 0.765698
+[2026-08-25 16:08:40] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz): Epochs = 300, Loss cuối = 0.764839
+[2026-08-25 16:08:40] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Epochs = 300, Loss cuối = 6.947808
+[2026-08-25 16:08:40] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh Batch GD, Mini-batch GD và SGD ---
+[2026-08-25 16:08:40] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.2122s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 16:08:41] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 1.0172s, Test RMSE = 0.8477, R2 = 0.1187
+[2026-08-25 16:08:42] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 1.2060s, Test RMSE = 0.8477, R2 = 0.1188
+[2026-08-25 16:09:35] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 52.9109s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 16:09:35] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: Chứng minh GD thất bại trên dữ liệu Raw (kappa >> 10^8) ---
+[2026-08-25 16:09:36] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=7.6e-13): Loss đầu = 57.0981, Loss cuối = 6.0428 (hầu như không giảm)
+[2026-08-25 16:09:36] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=1e-05): Loss đầu = 57.0981, Loss cuối = 6.1098e+21 (PHÂN KỲ)
+[2026-08-25 16:09:37] [INFO] [exp2_optimization_dynamics]: GD Z-score (lr=0.2): Loss đầu = 57.0981, Loss cuối = 0.764839 (HỘI TỤ)
+[2026-08-25 16:09:38] [INFO] [exp2_optimization_dynamics]: Đã lưu đồ thị động lực học tối ưu vào: E:\ML\BT\01\experiments\..\reports\figures\02_loss_curves_scaling_and_lr.png
+[2026-08-25 16:09:38] [INFO] [exp2_optimization_dynamics]: Đã lưu bảng so sánh thuật toán tối ưu vào: E:\ML\BT\01\experiments\..\reports\tables\optimization_algorithms_comparison.csv
+[2026-08-25 16:09:38] [INFO] [exp2_optimization_dynamics]: Tỉ số hội tụ lý thuyết Vanilla GD: 0.999982, Heavy Ball: 0.994043 với kappa = 112060.60
+[2026-08-25 16:09:38] [INFO] [exp2_optimization_dynamics]: HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+[2026-08-25 16:09:38] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 16:09:38] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG, BASELINES & CROSS-VALIDATION
+[2026-08-25 16:09:38] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 16:09:38] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 16:09:38] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 16:09:38] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 16:09:38] [INFO] [exp3_closed_form_benchmark]: --- 1. Thực hiện 5-Fold Cross-Validation trên Tập Huấn Luyện (N_train = 31,715) ---
+[2026-08-25 16:10:00] [INFO] [exp3_closed_form_benchmark]: Đã lưu kết quả 5-Fold CV vào: E:\ML\BT\01\experiments\..\reports\tables\cross_validation_benchmark.csv
+[2026-08-25 16:10:00] [INFO] [exp3_closed_form_benchmark]: --- 2. Đánh giá Độc lập trên Tập Kiểm thử (Test Set N_test = 7,929) ---
+[2026-08-25 16:10:00] [INFO] [exp3_closed_form_benchmark]: 0. Naive Mean Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.015644, RMSE: 0.910028, MAE Raw: 2211.94
+[2026-08-25 16:10:00] [INFO] [exp3_closed_form_benchmark]: 0. Naive Median Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.006261, RMSE: 0.905815, MAE Raw: 2137.21
+[2026-08-25 16:10:04] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Vanilla, Momentum = 0) -> Rel Error: 6.63e-02, Test R2: 0.118009, RMSE: 0.848040, MAE Raw: 2142.25
+[2026-08-25 16:10:07] [INFO] [exp3_closed_form_benchmark]: 2. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:07] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: 5. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: 6. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG TRÊN TẬP TEST ---
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: 
+                                  Model  ... Test_MAE_Raw_Shares
+0    0. Naive Mean Predictor (Baseline)  ...             2211.94
+1  0. Naive Median Predictor (Baseline)  ...             2137.21
+2  1. Custom GD (Vanilla, Momentum = 0)  ...             2142.25
+3     2. Custom GD (Optimal Heavy Ball)  ...             2142.26
+4      3. Closed-Form (Normal Equation)  ...             2142.26
+5     4. Closed-Form (QR Decomposition)  ...             2142.26
+6    5. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+7      6. Scikit-Learn LinearRegression  ...             2142.26
+
+[8 rows x 5 columns]
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 16:10:08] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 16:10:08] [INFO] [exp4_xai_and_diagnostics]: BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI (XAI) & CHẨN ĐOÁN PHẦN DƯ GAUSS-MARKOV
+[2026-08-25 16:10:08] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 16:10:08] [INFO] [exp4_xai_and_diagnostics]: --- 1. Tính toán Thống kê suy diễn (SE, t-statistic, p-value) ---
+[2026-08-25 16:10:08] [INFO] [exp4_xai_and_diagnostics]: Tổng số thuộc tính có ý nghĩa thống kê (p < 0.05): 35/56 đặc trưng.
+[2026-08-25 16:10:08] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng kiểm định p-values vào: E:\ML\BT\01\experiments\..\reports\tables\statistical_inference_p_values.csv
+[2026-08-25 16:10:08] [INFO] [exp4_xai_and_diagnostics]: --- 2. Tính toán Đa cộng tuyến (VIF) ---
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG, BASELINES & CROSS-VALIDATION
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 16:10:08] [INFO] [exp3_closed_form_benchmark]: --- 1. Thực hiện 5-Fold Cross-Validation trên Tập Huấn Luyện (N_train = 31,715) ---
+[2026-08-25 16:10:13] [INFO] [exp4_xai_and_diagnostics]: Top 5 biến có VIF cao nhất:
+                      Feature           VIF Multicollinearity_Risk
+0             n_unique_tokens  16317.277887        High (VIF > 10)
+1    n_non_stop_unique_tokens  10175.812111        High (VIF > 10)
+2            n_non_stop_words   4038.585666        High (VIF > 10)
+3  self_reference_avg_sharess     20.307076        High (VIF > 10)
+4         rate_negative_words     18.290120        High (VIF > 10)
+[2026-08-25 16:10:13] [INFO] [exp4_xai_and_diagnostics]: Số biến có VIF > 10 (đa cộng tuyến đáng kể): 9/55
+[2026-08-25 16:10:13] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng VIF vào: E:\ML\BT\01\experiments\..\reports\tables\vif_multicollinearity.csv
+[2026-08-25 16:10:13] [INFO] [exp4_xai_and_diagnostics]: ⚠️  LƯU Ý ĐA CỘNG TUYẾN: Các biến có VIF > 10 cho thấy hệ số hồi quy (beta) KHÔNG ỔN ĐỊNH — giá trị và chiều hướng có thể thay đổi đáng kể khi thêm/bớt biến. Diễn giải nhân quả dựa trên beta của các biến VIF cao là KHÔNG TIN CẬY.
+[2026-08-25 16:10:13] [INFO] [exp4_xai_and_diagnostics]: --- 3. Phân tích Tầm quan trọng Đặc trưng Toàn cục (Global XAI) ---
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Global Feature Importance vào: E:\ML\BT\01\experiments\..\reports\figures\03_global_feature_importance_bar.png
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: --- 4. Phân tích Đóng góp Cục bộ (Local XAI Attribution) ---
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: Bài báo Viral (#2761): z_pred = 12.74, baseline = 7.50, delta = +5.24
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: Bài báo Flop (#6357): z_pred = 6.66, baseline = 7.50, delta = -0.84
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Local Attribution vào: E:\ML\BT\01\experiments\..\reports\figures\04_local_waterfall_attribution.png
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: --- 5. Chẩn đoán Phần dư Gauss-Markov (Residual vs. Fitted) ---
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: Kỳ vọng phần dư E[r]: 2.584525e-15 (Thỏa mãn E[r] ~ 0)
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: Độ lệch chuẩn phần dư: 0.874489
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: Kiểm định Jarque-Bera: JB = 14074.36, p-value = 0.0000e+00
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Jarque-Bera bác bỏ H0 (p < 0.05): Phần dư KHÔNG tuân theo phân phối chuẩn hoàn hảo.
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]:    → Điều này phổ biến với dữ liệu lớn (N>30000). Mô hình tuyến tính vẫn có thể hữu ích dù phần dư không hoàn toàn Gaussian.
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: Độ lệch lớn nhất của đường xu hướng phần dư so với 0: 3.5979
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Phát hiện CẤU TRÚC PHI TUYẾN đáng kể trong phần dư — đường xu hướng cong xuống ở vùng fitted values cao.
+[2026-08-25 16:10:14] [INFO] [exp4_xai_and_diagnostics]:    → Gợi ý: Mô hình tuyến tính chưa nắm bắt hết mối quan hệ phi tuyến. Basis expansion (Bài 2) có thể cải thiện.
+[2026-08-25 16:10:15] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Residual vs Fitted vào: E:\ML\BT\01\experiments\..\reports\figures\05_residual_vs_fitted_homoscedasticity.png
+[2026-08-25 16:10:15] [INFO] [exp4_xai_and_diagnostics]: HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+[2026-08-25 16:10:31] [INFO] [exp3_closed_form_benchmark]: Đã lưu kết quả 5-Fold CV vào: E:\ML\BT\01\experiments\..\reports\tables\cross_validation_benchmark.csv
+[2026-08-25 16:10:31] [INFO] [exp3_closed_form_benchmark]: --- 2. Đánh giá Độc lập trên Tập Kiểm thử (Test Set N_test = 7,929) ---
+[2026-08-25 16:10:31] [INFO] [exp3_closed_form_benchmark]: 0. Naive Mean Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.015644, RMSE: 0.910028, MAE Raw: 2211.94
+[2026-08-25 16:10:31] [INFO] [exp3_closed_form_benchmark]: 0. Naive Median Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.006261, RMSE: 0.905815, MAE Raw: 2137.21
+[2026-08-25 16:10:35] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Vanilla, Momentum = 0) -> Rel Error: 6.63e-02, Test R2: 0.118009, RMSE: 0.848040, MAE Raw: 2142.25
+[2026-08-25 16:10:39] [INFO] [exp3_closed_form_benchmark]: 2. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:39] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:39] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:39] [INFO] [exp3_closed_form_benchmark]: 5. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:39] [INFO] [exp3_closed_form_benchmark]: 6. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:10:39] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG TRÊN TẬP TEST ---
+[2026-08-25 16:10:39] [INFO] [exp3_closed_form_benchmark]: 
+                                  Model  ... Test_MAE_Raw_Shares
+0    0. Naive Mean Predictor (Baseline)  ...             2211.94
+1  0. Naive Median Predictor (Baseline)  ...             2137.21
+2  1. Custom GD (Vanilla, Momentum = 0)  ...             2142.25
+3     2. Custom GD (Optimal Heavy Ball)  ...             2142.26
+4      3. Closed-Form (Normal Equation)  ...             2142.26
+5     4. Closed-Form (QR Decomposition)  ...             2142.26
+6    5. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+7      6. Scikit-Learn LinearRegression  ...             2142.26
+
+[8 rows x 5 columns]
+[2026-08-25 16:10:39] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 16:10:39] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 16:25:32] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 16:25:32] [INFO] [exp1_data_and_scaling]: BẮT ĐẦU THỰC NGHIỆM 1: KHẢO SÁT BIỂU DIỄN DỮ LIỆU & THANG ĐO ĐẶC TRƯNG
+[2026-08-25 16:25:32] [INFO] [exp1_data_and_scaling]: ================================================================================
+[2026-08-25 16:25:33] [INFO] [exp1_data_and_scaling]: Dữ liệu gốc sau khi làm sạch: 39644 dòng, 55 đặc trưng.
+[2026-08-25 16:25:33] [INFO] [exp1_data_and_scaling]: Đã loại bỏ metadata ('url', 'timedelta') và bẫy biến giả ('weekday_is_sunday').
+[2026-08-25 16:25:33] [INFO] [exp1_data_and_scaling]: Chronological Split: Train = 31715 mẫu, Test = 7929 mẫu.
+[2026-08-25 16:25:33] [INFO] [exp1_data_and_scaling]: Đã lưu các ma trận đã xử lý chuẩn vào thư mục: E:\ML\BT\01\experiments\..\data\processed
+[2026-08-25 16:25:33] [INFO] [exp1_data_and_scaling]: --- Khảo sát 1: So sánh phân phối phần dư (Raw Target vs. Log Target) ---
+[2026-08-25 16:25:33] [INFO] [exp1_data_and_scaling]: Phần dư dữ liệu Raw: Skewness = 34.91, Kurtosis = 1831.69
+[2026-08-25 16:25:33] [INFO] [exp1_data_and_scaling]: Phần dư sau Log-transform: Skewness = 0.99, Kurtosis = 2.60
+[2026-08-25 16:25:34] [INFO] [exp1_data_and_scaling]: Đã lưu biểu đồ phần dư vào: E:\ML\BT\01\experiments\..\reports\figures\01_residuals_distribution_raw_vs_log.png
+[2026-08-25 16:25:34] [INFO] [exp1_data_and_scaling]: --- Khảo sát 2: Số điều kiện kappa của ma trận Hessian theo thang đo ---
+[2026-08-25 16:25:34] [INFO] [exp1_data_and_scaling]: Bảng số điều kiện:
+                    Thang_Do  So_Dieu_Kien_Kappa
+0      Không chuẩn hóa (Raw)        3.996734e+16
+1     Min-Max Scaling [0, 1]        6.381560e+09
+2  Standardization (Z-score)        1.120606e+05
+[2026-08-25 16:25:34] [INFO] [exp1_data_and_scaling]: Đã lưu bảng số điều kiện vào: E:\ML\BT\01\experiments\..\reports\tables\scaling_condition_numbers.csv
+[2026-08-25 16:25:34] [INFO] [exp1_data_and_scaling]: HOÀN THÀNH THỰC NGHIỆM 1 THÀNH CÔNG!
+[2026-08-25 16:25:34] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 16:25:34] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ
+[2026-08-25 16:25:34] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 16:25:34] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526
+[2026-08-25 16:25:34] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn lý thuyết: eta_max = 2/L = 0.2311
+[2026-08-25 16:25:34] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw, không chuẩn hóa): L_raw = 1.3089e+12
+[2026-08-25 16:25:34] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn trên Raw: eta_max_raw = 2/L_raw = 1.5280e-12
+[2026-08-25 16:25:34] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Ảnh hưởng của Tốc độ học (Learning Rate) trên Z-score ---
+[2026-08-25 16:25:35] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.001$ (Quá chậm): Epochs = 300, Loss cuối = 21.272960
+[2026-08-25 16:25:35] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.01$ (Bảo thủ): Epochs = 300, Loss cuối = 0.774423
+[2026-08-25 16:25:36] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.05$ (Cân bằng): Epochs = 300, Loss cuối = 0.765698
+[2026-08-25 16:25:36] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz): Epochs = 300, Loss cuối = 0.764839
+[2026-08-25 16:25:37] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Epochs = 300, Loss cuối = 6.947808
+[2026-08-25 16:25:37] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh Batch GD, Mini-batch GD và SGD ---
+[2026-08-25 16:25:37] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.4092s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 16:25:40] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 3.0845s, Test RMSE = 0.8477, R2 = 0.1187
+[2026-08-25 16:25:44] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 3.2752s, Test RMSE = 0.8477, R2 = 0.1188
+[2026-08-25 16:27:13] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 89.4852s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 16:27:13] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: Chứng minh GD thất bại trên dữ liệu Raw (kappa >> 10^8) ---
+[2026-08-25 16:27:14] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=7.6e-13): Loss đầu = 57.0981, Loss cuối = 6.0428 (hầu như không giảm)
+[2026-08-25 16:27:14] [INFO] [exp2_optimization_dynamics]: GD Raw (lr=1e-05): Loss đầu = 57.0981, Loss cuối = 6.1098e+21 (PHÂN KỲ)
+[2026-08-25 16:27:15] [INFO] [exp2_optimization_dynamics]: GD Z-score (lr=0.2): Loss đầu = 57.0981, Loss cuối = 0.764839 (HỘI TỤ)
+[2026-08-25 16:27:16] [INFO] [exp2_optimization_dynamics]: Đã lưu đồ thị động lực học tối ưu vào: E:\ML\BT\01\experiments\..\reports\figures\02_loss_curves_scaling_and_lr.png
+[2026-08-25 16:27:16] [INFO] [exp2_optimization_dynamics]: Đã lưu bảng so sánh thuật toán tối ưu vào: E:\ML\BT\01\experiments\..\reports\tables\optimization_algorithms_comparison.csv
+[2026-08-25 16:27:16] [INFO] [exp2_optimization_dynamics]: Tỉ số hội tụ lý thuyết Vanilla GD: 0.999982, Heavy Ball: 0.994043 với kappa = 112060.60
+[2026-08-25 16:27:16] [INFO] [exp2_optimization_dynamics]: HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+[2026-08-25 16:27:16] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 16:27:16] [INFO] [exp3_closed_form_benchmark]: BẮT ĐẦU THỰC NGHIỆM 3: ĐỐI CHỨNG CÔNG BẰNG, BASELINES & CROSS-VALIDATION
+[2026-08-25 16:27:16] [INFO] [exp3_closed_form_benchmark]: ================================================================================
+[2026-08-25 16:27:16] [INFO] [exp3_closed_form_benchmark]: Phổ Hessian: λ_min = 7.721393e-05, λ_max = 8.652639e+00
+[2026-08-25 16:27:16] [INFO] [exp3_closed_form_benchmark]: Optimal Heavy Ball (Polyak 1964): lr* = 0.459537, β* = 0.988122
+[2026-08-25 16:27:16] [INFO] [exp3_closed_form_benchmark]: Tỉ số hội tụ lý thuyết: ρ = (√κ−1)/(√κ+1) = 0.994043
+[2026-08-25 16:27:16] [INFO] [exp3_closed_form_benchmark]: --- 1. Thực hiện 5-Fold Cross-Validation trên Tập Huấn Luyện (N_train = 31,715) ---
+[2026-08-25 16:27:43] [INFO] [exp3_closed_form_benchmark]: Đã lưu kết quả 5-Fold CV vào: E:\ML\BT\01\experiments\..\reports\tables\cross_validation_benchmark.csv
+[2026-08-25 16:27:43] [INFO] [exp3_closed_form_benchmark]: --- 2. Đánh giá Độc lập trên Tập Kiểm thử (Test Set N_test = 7,929) ---
+[2026-08-25 16:27:43] [INFO] [exp3_closed_form_benchmark]: 0. Naive Mean Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.015644, RMSE: 0.910028, MAE Raw: 2211.94
+[2026-08-25 16:27:43] [INFO] [exp3_closed_form_benchmark]: 0. Naive Median Predictor (Baseline) -> Rel Error: N/A (Baseline), Test R2: -0.006261, RMSE: 0.905815, MAE Raw: 2137.21
+[2026-08-25 16:27:47] [INFO] [exp3_closed_form_benchmark]: 1. Custom GD (Vanilla, Momentum = 0) -> Rel Error: 6.63e-02, Test R2: 0.118009, RMSE: 0.848040, MAE Raw: 2142.25
+[2026-08-25 16:27:51] [INFO] [exp3_closed_form_benchmark]: 2. Custom GD (Optimal Heavy Ball) -> Rel Error: 2.03e-08, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:27:51] [INFO] [exp3_closed_form_benchmark]: 3. Closed-Form (Normal Equation) -> Rel Error: 3.72e-13, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:27:51] [INFO] [exp3_closed_form_benchmark]: 4. Closed-Form (QR Decomposition) -> Rel Error: 6.55e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:27:51] [INFO] [exp3_closed_form_benchmark]: 5. Closed-Form (SVD Pseudoinverse) -> Rel Error: 0.00e+00, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:27:51] [INFO] [exp3_closed_form_benchmark]: 6. Scikit-Learn LinearRegression -> Rel Error: 3.98e-15, Test R2: 0.117870, RMSE: 0.848107, MAE Raw: 2142.26
+[2026-08-25 16:27:51] [INFO] [exp3_closed_form_benchmark]: --- BẢNG ĐỐI CHỨNG CÔNG BẰNG TRÊN TẬP TEST ---
+[2026-08-25 16:27:51] [INFO] [exp3_closed_form_benchmark]: 
+                                  Model  ... Test_MAE_Raw_Shares
+0    0. Naive Mean Predictor (Baseline)  ...             2211.94
+1  0. Naive Median Predictor (Baseline)  ...             2137.21
+2  1. Custom GD (Vanilla, Momentum = 0)  ...             2142.25
+3     2. Custom GD (Optimal Heavy Ball)  ...             2142.26
+4      3. Closed-Form (Normal Equation)  ...             2142.26
+5     4. Closed-Form (QR Decomposition)  ...             2142.26
+6    5. Closed-Form (SVD Pseudoinverse)  ...             2142.26
+7      6. Scikit-Learn LinearRegression  ...             2142.26
+
+[8 rows x 5 columns]
+[2026-08-25 16:27:51] [INFO] [exp3_closed_form_benchmark]: Đã lưu bảng kết quả vào: E:\ML\BT\01\experiments\..\reports\tables\fair_comparison_benchmark.csv
+[2026-08-25 16:27:51] [INFO] [exp3_closed_form_benchmark]: HOÀN THÀNH THỰC NGHIỆM 3 THÀNH CÔNG!
+[2026-08-25 16:27:51] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 16:27:51] [INFO] [exp4_xai_and_diagnostics]: BẮT ĐẦU THỰC NGHIỆM 4: EXPLAINABLE AI (XAI) & CHẨN ĐOÁN PHẦN DƯ GAUSS-MARKOV
+[2026-08-25 16:27:51] [INFO] [exp4_xai_and_diagnostics]: ================================================================================
+[2026-08-25 16:27:52] [INFO] [exp4_xai_and_diagnostics]: --- 1. Tính toán Thống kê suy diễn (SE, t-statistic, p-value) ---
+[2026-08-25 16:27:52] [INFO] [exp4_xai_and_diagnostics]: Tổng số thuộc tính có ý nghĩa thống kê (p < 0.05): 35/56 đặc trưng.
+[2026-08-25 16:27:52] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng kiểm định p-values vào: E:\ML\BT\01\experiments\..\reports\tables\statistical_inference_p_values.csv
+[2026-08-25 16:27:52] [INFO] [exp4_xai_and_diagnostics]: --- 2. Tính toán Đa cộng tuyến (VIF) ---
+[2026-08-25 16:27:55] [INFO] [exp4_xai_and_diagnostics]: Top 5 biến có VIF cao nhất:
+                      Feature           VIF Multicollinearity_Risk
+0             n_unique_tokens  16317.277887        High (VIF > 10)
+1    n_non_stop_unique_tokens  10175.812111        High (VIF > 10)
+2            n_non_stop_words   4038.585666        High (VIF > 10)
+3  self_reference_avg_sharess     20.307076        High (VIF > 10)
+4         rate_negative_words     18.290120        High (VIF > 10)
+[2026-08-25 16:27:55] [INFO] [exp4_xai_and_diagnostics]: Số biến có VIF > 10 (đa cộng tuyến đáng kể): 9/55
+[2026-08-25 16:27:55] [INFO] [exp4_xai_and_diagnostics]: Đã lưu bảng VIF vào: E:\ML\BT\01\experiments\..\reports\tables\vif_multicollinearity.csv
+[2026-08-25 16:27:55] [INFO] [exp4_xai_and_diagnostics]: ⚠️  LƯU Ý ĐA CỘNG TUYẾN: Các biến có VIF > 10 cho thấy hệ số hồi quy (beta) KHÔNG ỔN ĐỊNH — giá trị và chiều hướng có thể thay đổi đáng kể khi thêm/bớt biến. Diễn giải nhân quả dựa trên beta của các biến VIF cao là KHÔNG TIN CẬY.
+[2026-08-25 16:27:55] [INFO] [exp4_xai_and_diagnostics]: --- 3. Phân tích Tầm quan trọng Đặc trưng Toàn cục (Global XAI) ---
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Global Feature Importance vào: E:\ML\BT\01\experiments\..\reports\figures\03_global_feature_importance_bar.png
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: --- 4. Phân tích Đóng góp Cục bộ (Local XAI Attribution) ---
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: Bài báo Viral (#2761): z_pred = 12.74, baseline = 7.50, delta = +5.24
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: Bài báo Flop (#6357): z_pred = 6.66, baseline = 7.50, delta = -0.84
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Local Attribution vào: E:\ML\BT\01\experiments\..\reports\figures\04_local_waterfall_attribution.png
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: --- 5. Chẩn đoán Phần dư Gauss-Markov (Residual vs. Fitted) ---
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: Kỳ vọng phần dư E[r]: 2.584525e-15 (Thỏa mãn E[r] ~ 0)
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: Độ lệch chuẩn phần dư: 0.874489
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: Kiểm định Jarque-Bera: JB = 14074.36, p-value = 0.0000e+00
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Jarque-Bera bác bỏ H0 (p < 0.05): Phần dư KHÔNG tuân theo phân phối chuẩn hoàn hảo.
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]:    → Điều này phổ biến với dữ liệu lớn (N>30000). Mô hình tuyến tính vẫn có thể hữu ích dù phần dư không hoàn toàn Gaussian.
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: Độ lệch lớn nhất của đường xu hướng phần dư so với 0: 3.5979
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]: ⚠️  Phát hiện CẤU TRÚC PHI TUYẾN đáng kể trong phần dư — đường xu hướng cong xuống ở vùng fitted values cao.
+[2026-08-25 16:27:56] [INFO] [exp4_xai_and_diagnostics]:    → Gợi ý: Mô hình tuyến tính chưa nắm bắt hết mối quan hệ phi tuyến. Basis expansion (Bài 2) có thể cải thiện.
+[2026-08-25 16:27:57] [INFO] [exp4_xai_and_diagnostics]: Đã lưu biểu đồ Residual vs Fitted vào: E:\ML\BT\01\experiments\..\reports\figures\05_residual_vs_fitted_homoscedasticity.png
+[2026-08-25 16:27:57] [INFO] [exp4_xai_and_diagnostics]: HOÀN THÀNH THỰC NGHIỆM 4 THÀNH CÔNG!
+[2026-08-25 17:24:00] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 17:24:00] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ (PHIÊN BẢN CHUẨN)
+[2026-08-25 17:24:00] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 17:24:00] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526
+[2026-08-25 17:24:00] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn lý thuyết: eta_max = 2/L = 0.2311
+[2026-08-25 17:24:00] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw, không chuẩn hóa): L_raw = 1.3089e+12
+[2026-08-25 17:24:00] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn trên Raw: eta_max_raw = 2/L_raw = 1.5280e-12
+[2026-08-25 17:24:00] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Ảnh hưởng của Tốc độ học (Learning Rate) trên Z-score ---
+[2026-08-25 17:24:00] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.001$ (Quá chậm, $\text{loss}_{300}=21.27$): Epochs = 300, Loss cuối = 21.272960
+[2026-08-25 17:24:01] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.01$ (Bảo thủ, $\text{loss}_{300}=0.77$): Epochs = 300, Loss cuối = 0.774423
+[2026-08-25 17:24:01] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.05$ (Cân bằng, $\text{loss}_{300}=0.765$): Epochs = 300, Loss cuối = 0.765698
+[2026-08-25 17:24:01] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz, $\text{loss}_{300}=0.7648$): Epochs = 300, Loss cuối = 0.764839
+[2026-08-25 17:24:02] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Epochs = 300, Loss cuối = 6.947808
+[2026-08-25 17:24:02] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh Batch GD, Mini-batch GD và SGD (200 Epochs đồng bộ) ---
+[2026-08-25 17:24:02] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.2216s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 17:24:04] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 2.1933s, Test RMSE = 0.8480, R2 = 0.1181
+[2026-08-25 17:24:07] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 2.5385s, Test RMSE = 0.8478, R2 = 0.1185
+[2026-08-25 17:25:00] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 53.8923s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 17:25:00] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: Chứng minh GD thất bại trên dữ liệu Raw (kappa >> 10^8) ---
+[2026-08-25 17:25:03] [INFO] [exp2_optimization_dynamics]: Đã lưu đồ thị động lực học tối ưu hoàn hảo vào: E:\ML\BT\01\experiments\..\reports\figures\02_loss_curves_scaling_and_lr.png
+[2026-08-25 17:25:03] [INFO] [exp2_optimization_dynamics]: Đã lưu bảng so sánh thuật toán tối ưu vào: E:\ML\BT\01\experiments\..\reports\tables\optimization_algorithms_comparison.csv
+[2026-08-25 17:25:03] [INFO] [exp2_optimization_dynamics]: HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+[2026-08-25 17:25:53] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 17:25:53] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ (PHIÊN BẢN CHUẨN ĐẸP)
+[2026-08-25 17:25:53] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 17:25:53] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526
+[2026-08-25 17:25:53] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn lý thuyết: eta_max = 2/L = 0.2311
+[2026-08-25 17:25:53] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw, không chuẩn hóa): L_raw = 1.3089e+12
+[2026-08-25 17:25:53] [INFO] [exp2_optimization_dynamics]: Tốc độ học tới hạn trên Raw: eta_max_raw = 2/L_raw = 1.5280e-12
+[2026-08-25 17:25:53] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Ảnh hưởng của Tốc độ học (Learning Rate) trên Z-score ---
+[2026-08-25 17:25:53] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.001$ (Quá chậm, $\text{loss}_{300}=21.27$): Epochs = 300, Loss cuối = 21.272960
+[2026-08-25 17:25:54] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.01$ (Bảo thủ, $\text{loss}_{300}=0.77$): Epochs = 300, Loss cuối = 0.774423
+[2026-08-25 17:25:54] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.05$ (Cân bằng, $\text{loss}_{300}=0.765$): Epochs = 300, Loss cuối = 0.765698
+[2026-08-25 17:25:54] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz, $\text{loss}_{300}=0.7648$): Epochs = 300, Loss cuối = 0.764839
+[2026-08-25 17:25:55] [INFO] [exp2_optimization_dynamics]: Tốc độ học $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Epochs = 300, Loss cuối = 6.947808
+[2026-08-25 17:25:55] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh Batch GD, Mini-batch GD và SGD (200 Epochs đồng bộ) ---
+[2026-08-25 17:25:55] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.2097s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 17:25:57] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 2.2891s, Test RMSE = 0.8480, R2 = 0.1181
+[2026-08-25 17:26:00] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 2.6048s, Test RMSE = 0.8478, R2 = 0.1185
+[2026-08-25 17:26:55] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 55.1632s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 17:26:55] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: Chứng minh GD thất bại trên dữ liệu Raw (kappa >> 10^8) ---
+[2026-08-25 17:27:05] [INFO] [exp2_optimization_dynamics]: Đã lưu đồ thị động lực học tối ưu hoàn hảo vào: E:\ML\BT\01\experiments\..\reports\figures\02_loss_curves_scaling_and_lr.png
+[2026-08-25 17:27:05] [INFO] [exp2_optimization_dynamics]: Đã lưu bảng so sánh thuật toán tối ưu vào: E:\ML\BT\01\experiments\..\reports\tables\optimization_algorithms_comparison.csv
+[2026-08-25 17:27:05] [INFO] [exp2_optimization_dynamics]: HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
+[2026-08-25 17:29:50] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 17:29:50] [INFO] [exp2_optimization_dynamics]: BẮT ĐẦU THỰC NGHIỆM 2: ĐỘNG LỰC HỌC TỐI ƯU & CHẶN LIPSCHITZ (BẢN CHUẨN ĐẸP 100%)
+[2026-08-25 17:29:50] [INFO] [exp2_optimization_dynamics]: ================================================================================
+[2026-08-25 17:29:50] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Z-score): L = 8.6526, eta_max = 2/L = 0.2311
+[2026-08-25 17:29:50] [INFO] [exp2_optimization_dynamics]: Hằng số Lipschitz (Raw): L_raw = 1.3089e+12, eta_max_raw = 1.5280e-12
+[2026-08-25 17:29:50] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 1: Tốc độ học (Learning Rates) trên Z-score ---
+[2026-08-25 17:29:51] [INFO] [exp2_optimization_dynamics]: LR $\eta = 0.001$ (Quá chậm, $\text{loss}_{300}=21.27$): Loss cuối = 21.272960
+[2026-08-25 17:29:51] [INFO] [exp2_optimization_dynamics]: LR $\eta = 0.01$ (Bảo thủ, $\text{loss}_{300}=0.77$): Loss cuối = 0.774423
+[2026-08-25 17:29:51] [INFO] [exp2_optimization_dynamics]: LR $\eta = 0.05$ (Cân bằng, $\text{loss}_{300}=0.765$): Loss cuối = 0.765698
+[2026-08-25 17:29:51] [INFO] [exp2_optimization_dynamics]: LR $\eta = 0.20 \approx 1/L$ (Tối ưu Lipschitz, $\text{loss}_{300}=0.7648$): Loss cuối = 0.764839
+[2026-08-25 17:29:52] [INFO] [exp2_optimization_dynamics]: LR $\eta = 1.05 \times \eta_{\max}$ (Vượt ngưỡng Lipschitz $\rightarrow$ Phân kỳ): Loss cuối = 6.947808
+[2026-08-25 17:29:52] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 2: So sánh BGD vs Mini-batch vs SGD (200 Epochs đồng bộ) ---
+[2026-08-25 17:29:52] [INFO] [exp2_optimization_dynamics]: Batch Gradient Descent (BGD): Time = 0.2641s, Test RMSE = 0.8474, R2 = 0.1193
+[2026-08-25 17:29:54] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 512): Time = 2.2298s, Test RMSE = 0.8480, R2 = 0.1181
+[2026-08-25 17:29:57] [INFO] [exp2_optimization_dynamics]: Mini-Batch GD (B = 128): Time = 2.5728s, Test RMSE = 0.8478, R2 = 0.1185
+[2026-08-25 17:31:32] [INFO] [exp2_optimization_dynamics]: Stochastic GD (SGD, B = 1, Schedule): Time = 94.7694s, Test RMSE = 0.8562, R2 = 0.1011
+[2026-08-25 17:31:32] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 3: So sánh các phương pháp Chuẩn hóa Thang đo (300 Epochs) ---
+[2026-08-25 17:31:33] [INFO] [exp2_optimization_dynamics]: --- Khảo sát 4: Tốc độ Hội tụ Lý thuyết vs Thực nghiệm (300 Epochs) ---
+[2026-08-25 17:31:35] [INFO] [exp2_optimization_dynamics]: Đã lưu đồ thị động lực học tối ưu hoàn hảo vào: E:\ML\BT\01\experiments\..\reports\figures\02_loss_curves_scaling_and_lr.png
+[2026-08-25 17:31:35] [INFO] [exp2_optimization_dynamics]: Đã lưu bảng so sánh thuật toán tối ưu vào: E:\ML\BT\01\experiments\..\reports\tables\optimization_algorithms_comparison.csv
+[2026-08-25 17:31:35] [INFO] [exp2_optimization_dynamics]: HOÀN THÀNH THỰC NGHIỆM 2 THÀNH CÔNG!
